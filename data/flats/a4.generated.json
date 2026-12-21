@@ -1,0 +1,89 @@
+{
+  "plan": {
+    "src": "/flats/a4/plan-1c341b514d0051-2048.webp",
+    "w": 1365,
+    "h": 2048
+  },
+  "shots": [
+    {
+      "id": "a4-1",
+      "title": "Living and Drawing",
+      "room": "Living and Drawing",
+      "src": "/flats/a4/a4-1-6916c61e2d849c-2048.webp",
+      "thumb": "/flats/a4/a4-1-6916c61e2d849c-320.webp",
+      "x": 0.444,
+      "y": 0.374,
+      "lookAngleDeg": 211
+    },
+    {
+      "id": "a4-2",
+      "title": "Dining and Kitchen",
+      "room": "Dining and Kitchen",
+      "src": "/flats/a4/a4-2-c8f2072a9f4ef8-2048.webp",
+      "thumb": "/flats/a4/a4-2-c8f2072a9f4ef8-320.webp",
+      "x": 0.555,
+      "y": 0.408,
+      "lookAngleDeg": 114
+    },
+    {
+      "id": "a4-3",
+      "title": "Master Bedroom and Dressing",
+      "room": "Master Bedroom and Dressing",
+      "src": "/flats/a4/a4-3-4e032ba20e7026-2048.webp",
+      "thumb": "/flats/a4/a4-3-4e032ba20e7026-320.webp",
+      "x": 0.231,
+      "y": 0.648,
+      "lookAngleDeg": 186
+    },
+    {
+      "id": "a4-4",
+      "title": "Master Toilet",
+      "room": "Master Toilet",
+      "src": "/flats/a4/a4-4-6bd6cd688c7d61-2048.webp",
+      "thumb": "/flats/a4/a4-4-6bd6cd688c7d61-320.webp",
+      "x": 0.163,
+      "y": 0.544,
+      "lookAngleDeg": 308
+    },
+    {
+      "id": "a4-5",
+      "title": "Children’s Bedroom",
+      "room": "Children’s Bedroom",
+      "src": "/flats/a4/a4-5-3813d44518788d-2048.webp",
+      "thumb": "/flats/a4/a4-5-3813d44518788d-320.webp",
+      "x": 0.37,
+      "y": 0.323,
+      "lookAngleDeg": 326
+    },
+    {
+      "id": "a4-6",
+      "title": "Guest Bedroom",
+      "room": "Guest Bedroom",
+      "src": "/flats/a4/a4-6-b49b7dcf45c2b8-2048.webp",
+      "thumb": "/flats/a4/a4-6-b49b7dcf45c2b8-320.webp",
+      "x": 0.67,
+      "y": 0.326,
+      "lookAngleDeg": 47
+    },
+    {
+      "id": "a4-7",
+      "title": "Pooja",
+      "room": "Pooja",
+      "src": "/flats/a4/a4-7-0f8c1335b1370c-2048.webp",
+      "thumb": "/flats/a4/a4-7-0f8c1335b1370c-320.webp",
+      "x": 0.441,
+      "y": 0.519,
+      "lookAngleDeg": 90
+    },
+    {
+      "id": "a4-8",
+      "title": "Outdoor Living",
+      "room": "Outdoor Living",
+      "src": "/flats/a4/a4-8-3bb11cab10fbce-2048.webp",
+      "thumb": "/flats/a4/a4-8-3bb11cab10fbce-320.webp",
+      "x": 0.417,
+      "y": 0.803,
+      "lookAngleDeg": 0
+    }
+  ]
+}

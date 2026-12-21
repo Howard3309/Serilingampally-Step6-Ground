@@ -1,0 +1,107 @@
+{
+  "common-1": {
+    "x": 0.4044,
+    "y": 0.25178,
+    "lookAngleDeg": 90
+  },
+  "common-2": {
+    "x": 0.48418,
+    "y": 0.2802,
+    "lookAngleDeg": 52
+  },
+  "common-3": {
+    "x": 0.45392,
+    "y": 0.21117,
+    "lookAngleDeg": 264
+  },
+  "common-4": {
+    "x": 0.40303,
+    "y": 0.32589,
+    "lookAngleDeg": 265
+  },
+  "common-5": {
+    "x": 0.44704,
+    "y": 0.74315,
+    "lookAngleDeg": 269
+  },
+  "common-6": {
+    "x": 0.25585,
+    "y": 0.72487,
+    "lookAngleDeg": 92
+  },
+  "common-7": {
+    "x": 0.33012,
+    "y": 0.65888,
+    "lookAngleDeg": 189
+  },
+  "common-8": {
+    "x": 0.35351,
+    "y": 0.83046,
+    "lookAngleDeg": 338
+  },
+  "common-9": {
+    "x": 0.22146,
+    "y": 0.79086,
+    "lookAngleDeg": 33
+  },
+  "common-10": {
+    "x": 0.40532,
+    "y": 0.21136,
+    "lookAngleDeg": 180
+  },
+  "common-11": {
+    "x": 0.35488,
+    "y": 0.25971,
+    "lookAngleDeg": 325
+  },
+  "common-12": {
+    "x": 0.65357,
+    "y": 0.24617,
+    "lookAngleDeg": 0
+  },
+  "common-13": {
+    "x": 0.5468,
+    "y": 0.65129,
+    "lookAngleDeg": 75
+  },
+  "common-14": {
+    "x": 0.25401,
+    "y": 0.7417,
+    "lookAngleDeg": 90
+  },
+  "common-15": {
+    "x": 0.19572,
+    "y": 0.28968,
+    "lookAngleDeg": 90
+  },
+  "common-16": {
+    "x": 0.45313,
+    "y": 0.51786,
+    "lookAngleDeg": 270
+  },
+  "common-17": {
+    "x": 0.4361,
+    "y": 0.38057,
+    "lookAngleDeg": 270
+  },
+  "common-18": {
+    "x": 0.56907,
+    "y": 0.33077,
+    "lookAngleDeg": 180
+  },
+  "common-19": {
+    "x": 0.70269,
+    "y": 0.82146,
+    "lookAngleDeg": 120
+  },
+  "common-20": {
+    "x": 0.49833,
+    "y": 0.57781,
+    "lookAngleDeg": 0
+  },
+  "common-21": {
+    "x": 0.61492,
+    "y": 0.5899,
+    "lookAngleDeg": 40
+  }
+}

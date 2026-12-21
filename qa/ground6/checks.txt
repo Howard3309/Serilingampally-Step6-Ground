@@ -1,0 +1,171 @@
+
+------- type6final -------
+
+> serilingampally-tower@1.0.0 typecheck
+> tsc --noEmit
+
+
+------- test6final -------
+
+> serilingampally-tower@1.0.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ Area schedules match both plans (1.476721ms)
+✔ CAD parameters set the road setbacks and corridor width (0.107292ms)
+✔ Every storey is independently addressable with instanced components (0.839634ms)
+✔ All shared geometry is finite, with valid indices and bounds (10.249892ms)
+✔ Site, lighting states and local maps are present (0.442065ms)
+✔ Each floor isolates its materials while sharing geometry, textures and shader hooks (1.011031ms)
+✔ Level 7 remains opaque, lower floors stay down, upper floors lift, and every material restores (20.656721ms)
+✔ A moving level can reverse, follow night changes, and settle at its original transform (18.514948ms)
+✔ Four wing quadrants and sample inventory match the selected floor's area schedule (2.463206ms)
+✔ Viewer navigation, hover, reset and dismissal never retain another floor’s flat (0.905092ms)
+✔ The documented top level, gateway alignment and fallback views agree with the model (9.619163ms)
+✔ All six comparison cameras are level and paired with the supplied WebP images (4.012988ms)
+✔ Every supplied common view is reachable and has all its responsive assets (2.729587ms)
+✔ The furnished plan registration keeps the zones within the image and tracks the two courts (0.791031ms)
+✔ Gallery deep links keep the level and step back once (4.541333ms)
+✔ Ground and residential levels open the furnished cutaway on first click and on reselect (0.486492ms)
+✔ The west elevations translate one wing pitch, including every box and screen (5.209508ms)
+✔ Every face has a full schedule and the built walls and glazing clear the rail (26.626472ms)
+✔ Long plants cross slab lines without restarting their texture or sharing floor owners (0.721085ms)
+✔ Gallery cells and stairs stack from the stilt to the camera's terrace target (15.454102ms)
+✔ The CAD corridor establishes each plan extent and the offset north slabs (0.36507ms)
+✔ North fins frame the two different opening patterns (0.33194ms)
+✔ Rendered north blades and west planter axes stay on their traced columns (3.702651ms)
+✔ ingest tolerates missing and empty folders, chooses a named plan, and preserves manual positions (4920.265924ms)
+✔ Quality overrides are explicit, mobile defaults to medium without AO (1.550152ms)
+✔ Normal data is linear, colour is sRGB, panes stay opaque and share the glazing texture (6.431166ms)
+✔ Fading retains each floor's shader hooks and follows the night reflection strength (162.426538ms)
+✔ Active resolution responds to slow frames and stays bounded on recovery (0.251218ms)
+✔ residential schedules, the same four plates and media, original sample values (2.610678ms)
+✔ all imagery has local derivatives, valid coordinates and globally unique photo IDs (2.304567ms)
+✔ transitions reject jumps, missing plans and invalid indices (0.693293ms)
+✔ one-based shot links round trip on every level, preserving flags and fragment (4.05385ms)
+✔ Ground has a single common footprint and no flats (0.531079ms)
+✔ gateway, cars, planting and boundary structures clear the extended envelope (51.911346ms)
+✔ settled lift, opacity and material restoration match the unmodified Step 1.2 capture (192.411084ms)
+✔ critically damped plan flight is monotonic with fixed endpoints (0.470598ms)
+✔ Ground and parking routes reject flats and preserve the logical back stack (2.264147ms)
+✔ Ground hit regions stay on site and never intercept an adjacent room (81.279328ms)
+✔ Stilt entrance, rear door, tables, drive widths and gate agree with the trace (0.720384ms)
+✔ Independently registered lift and stair centres and ramp axis match the basement sheet (0.346241ms)
+✔ Selecting Ground lifts every residential level and the roof while the cutaway stays solid (1.0834ms)
+✔ Step 1.2 • all ten upper floors and terrace stay frozen (18.578935ms)
+✔ Ground and basement drawing snapshots (1.293206ms)
+✔ Each supplied furnished image registers with its own tower footprint and opens eight views (1.078623ms)
+✔ Both landings and lift openings connect to the passage on the drawing side (0.213101ms)
+✔ All four projected plans land on the correct 3D hits at every residential level (12.524974ms)
+✔ A flat returns to the selected view. New floor clicks restore the floating cutaway (2.037575ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5144.034533
+
+------- build6final -------
+
+> serilingampally-tower@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.31
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 6.3s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.28 kB         104 kB
+├ ○ /_not-found                            994 B         104 kB
+└ ƒ /api/hotspots                          123 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/0cb801c2-fa1369142e8145f0.js  54.2 kB
+  ├ chunks/251-62927d6777d7e64a.js       46.4 kB
+  └ other shared chunks (total)          2.14 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+------- live6final -------
+Overview calls 244
+Ground calls 197
+All upper levels checked [
+  [ 'Floor_01', 19.31, 0.15 ],
+  [ 'Floor_02', 24.32, 0.15 ],
+  [ 'Floor_03', 29.330000000000002, 0.15 ],
+  [ 'Floor_04', 34.339999999999996, 0.15 ],
+  [ 'Floor_05', 39.349999999999994, 0.15 ],
+  [ 'Floor_06', 44.36, 0.15 ],
+  [ 'Floor_07', 49.37, 0.15 ],
+  [ 'Floor_08', 54.379999999999995, 0.15 ],
+  [ 'Floor_09', 59.39, 0.15 ],
+  [ 'Floor_10', 64.4, 0.15 ],
+  [ 'Terrace', 69.41, 0.15 ]
+]
+PASS Ground, hover, reception and photo back
+PASS Drag over room rotates the model
+PASS overhead switch, kitchen, both courtyards, phone and banquet []
+
+------- planslive6 -------
+PASS WebGL enabled, furnished ground, zoom, kitchen, courtyard and CAD return
+PASS live furnished floor 7, real lift offsets and opacity on all levels
+PASS WebGL enabled, first-click residential plans, room photos and floor switching
+PASS WebGL model toggle and return on both levels
+
+------- images6 -------
+PASS reception Reception 01
+PASS waiting Waiting Area 01
+PASS banquet Banquet Hall 01
+PASS lobby Lobby from entrance
+PASS co-working Coworking
+PASS office-east Office East
+PASS multipurpose Multipurpose room
+PASS indoor-games Indoor games room
+PASS stage Stage
+PASS dining Dining hall
+PASS kitchen Kitchen
+PASS men-1 Washroom
+PASS tot-lot-01 Tot lot 01 · East courtyard
+PASS tot-lot-02 Tot lot 02 · West courtyard
+PASS lift-lobby Lift lobby
+PASS Basement 01 parking render and drawing
+PASS Basement 02 parking render and drawing
+
+------- cached6final -------
+PASS Ground, hover, reception and photo back
+PASS all 31 spaces
+PASS Drag over room rotates the model
+PASS overhead switch, kitchen, both courtyards, phone and banquet []
+
+------- motion6 -------
+PASS Ground animated to rest and all 31 polygons have exposed hit positions
+PASS Rear service link, zoom over room, night and dining after zoom
+
+------- board6final -------
+PASS four floating image hits into their plans, render and back
+PASS all ten floors show four plans
+PASS room and related views
+PASS gallery, navigation and walkthrough playback
+PASS viewport 390 844
+PASS viewport 460 360
+PASS viewport 320 568
+PASS viewport 768 1024
+PASS viewport 900 630
+
+------- deep6 -------
+PASS • cached orbit, offline banquet deep link, parking and residential plans

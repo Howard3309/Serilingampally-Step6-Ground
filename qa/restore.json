@@ -1,0 +1,57 @@
+[
+  {
+    "level": "ground",
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 1,
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 2,
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 3,
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 4,
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 5,
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 6,
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 7,
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 8,
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 9,
+    "groupsChecked": 12,
+    "matched": true
+  },
+  {
+    "level": 10,
+    "groupsChecked": 12,
+    "matched": true
+  }
+]

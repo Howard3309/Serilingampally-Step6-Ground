@@ -1,0 +1,89 @@
+{
+  "plan": {
+    "src": "/flats/a1/plan-8ecffaa1de2d15-2048.webp",
+    "w": 1365,
+    "h": 2048
+  },
+  "shots": [
+    {
+      "id": "a1-1",
+      "title": "Living and Drawing",
+      "room": "Living and Drawing",
+      "src": "/flats/a1/a1-1-5cef6f1e7188d3-2048.webp",
+      "thumb": "/flats/a1/a1-1-5cef6f1e7188d3-320.webp",
+      "x": 0.194,
+      "y": 0.42,
+      "lookAngleDeg": 90
+    },
+    {
+      "id": "a1-2",
+      "title": "Dining and Kitchen",
+      "room": "Dining and Kitchen",
+      "src": "/flats/a1/a1-2-349b5ca8036df2-2048.webp",
+      "thumb": "/flats/a1/a1-2-349b5ca8036df2-320.webp",
+      "x": 0.48,
+      "y": 0.644,
+      "lookAngleDeg": 67.5
+    },
+    {
+      "id": "a1-3",
+      "title": "Master Bedroom and Dressing",
+      "room": "Master Bedroom and Dressing",
+      "src": "/flats/a1/a1-3-b193d6619ec254-2048.webp",
+      "thumb": "/flats/a1/a1-3-b193d6619ec254-320.webp",
+      "x": 0.196,
+      "y": 0.674,
+      "lookAngleDeg": 67.5
+    },
+    {
+      "id": "a1-4",
+      "title": "Master Toilet",
+      "room": "Master Toilet",
+      "src": "/flats/a1/a1-4-d6fed45c488e0b-2048.webp",
+      "thumb": "/flats/a1/a1-4-d6fed45c488e0b-320.webp",
+      "x": 0.306,
+      "y": 0.56,
+      "lookAngleDeg": 292.5
+    },
+    {
+      "id": "a1-5",
+      "title": "Children’s Bedroom",
+      "room": "Children’s Bedroom",
+      "src": "/flats/a1/a1-5-e9543dd6952609-2048.webp",
+      "thumb": "/flats/a1/a1-5-e9543dd6952609-320.webp",
+      "x": 0.279,
+      "y": 0.3,
+      "lookAngleDeg": 67.5
+    },
+    {
+      "id": "a1-6",
+      "title": "Guest Bedroom",
+      "room": "Guest Bedroom",
+      "src": "/flats/a1/a1-6-7b3bca0cd0b554-2048.webp",
+      "thumb": "/flats/a1/a1-6-7b3bca0cd0b554-320.webp",
+      "x": 0.759,
+      "y": 0.303,
+      "lookAngleDeg": 67.5
+    },
+    {
+      "id": "a1-7",
+      "title": "Pooja",
+      "room": "Pooja",
+      "src": "/flats/a1/a1-7-123559f43a8726-2048.webp",
+      "thumb": "/flats/a1/a1-7-123559f43a8726-320.webp",
+      "x": 0.668,
+      "y": 0.522,
+      "lookAngleDeg": 90
+    },
+    {
+      "id": "a1-8",
+      "title": "Outdoor Balcony",
+      "room": "Outdoor Balcony",
+      "src": "/flats/a1/a1-8-2e7d223baede87-2048.webp",
+      "thumb": "/flats/a1/a1-8-2e7d223baede87-320.webp",
+      "x": 0.547,
+      "y": 0.817,
+      "lookAngleDeg": 0
+    }
+  ]
+}

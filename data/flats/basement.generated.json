@@ -1,0 +1,19 @@
+{
+  "plan": {
+    "src": "/flats/basement/plan-6cd757902228a0-2048.webp",
+    "w": 1212,
+    "h": 1770
+  },
+  "shots": [
+    {
+      "id": "basement-1",
+      "title": "Basement parking",
+      "room": "Basement parking",
+      "src": "/flats/basement/basement-1-0535b3f907708a-2048.webp",
+      "thumb": "/flats/basement/basement-1-0535b3f907708a-320.webp",
+      "x": 0.25,
+      "y": 0.2,
+      "lookAngleDeg": 0
+    }
+  ]
+}

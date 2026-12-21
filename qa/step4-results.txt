@@ -1,0 +1,140 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 typecheck
+> tsc --noEmit
+
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ Area schedules match both plans (4.363402ms)
+✔ CAD parameters set the road setbacks and corridor width (0.244348ms)
+✔ Every storey is independently addressable with instanced components (1.825965ms)
+✔ All shared geometry is finite, with valid indices and bounds (16.028409ms)
+✔ Site, lighting states and local maps are present (1.41657ms)
+✔ Each floor isolates its materials while sharing geometry, textures and shader hooks (2.251622ms)
+✔ Level 7 remains opaque, lower floors stay down, upper floors lift, and every material restores (37.016741ms)
+✔ A moving level can reverse, follow night changes, and settle at its original transform (96.939508ms)
+✔ Four wing quadrants and sample inventory match the selected floor's area schedule (33.526692ms)
+✔ Viewer navigation, hover, reset and dismissal never retain another floor’s flat (1.638324ms)
+✔ The documented top level, gateway alignment and fallback views agree with the model (26.506799ms)
+✔ All six comparison cameras are level and paired with the supplied WebP images (18.894568ms)
+✔ Every supplied common view is reachable and has all its responsive assets (23.997538ms)
+✔ The furnished plan registration keeps the zones within the image and tracks the two courts (1.57669ms)
+✔ Gallery deep links keep the level and step back once (19.514212ms)
+✔ Every fresh level selection returns to pictures, including after opting into the model (6.934481ms)
+✔ The west elevations translate one wing pitch, including every box and screen (13.642198ms)
+✔ Every face has a full schedule and the built walls and glazing clear the rail (75.213189ms)
+✔ Long plants cross slab lines without restarting their texture or sharing floor owners (0.89297ms)
+✔ Gallery cells and stairs stack from the stilt to the camera's terrace target (15.176199ms)
+✔ The CAD corridor establishes each plan extent and the offset north slabs (0.440544ms)
+✔ North fins frame the two different opening patterns (0.366145ms)
+✔ Rendered north blades and west planter axes stay on their traced columns (8.139756ms)
+✔ ingest tolerates missing and empty folders, chooses a named plan, and preserves manual positions (16144.264021ms)
+✔ Quality overrides are explicit, mobile defaults to medium without AO (1.532447ms)
+✔ Normal data is linear, colour is sRGB, panes stay opaque and share the glazing texture (9.59069ms)
+✔ Fading retains each floor's shader hooks and follows the night reflection strength (291.410822ms)
+✔ Active resolution responds to slow frames and stays bounded on recovery (0.322663ms)
+✔ residential schedules, the same four plates and media, original sample values (6.679775ms)
+✔ all imagery has local derivatives, valid coordinates and globally unique photo IDs (7.751559ms)
+✔ transitions reject jumps, missing plans and invalid indices (1.482063ms)
+✔ one-based shot links round trip on every level, preserving flags and fragment (13.361293ms)
+✔ Ground has a single common footprint and no flats (2.302728ms)
+✔ gateway, cars, planting and boundary structures clear the extended envelope (247.844696ms)
+✔ settled lift, opacity and material restoration match the unmodified Step 1.2 capture (558.537724ms)
+✔ critically damped plan flight is monotonic with fixed endpoints (0.861721ms)
+✔ Ground and parking routes reject flats and preserve the logical back stack (5.529473ms)
+✔ Step 1.2 • all ten upper floors and terrace stay frozen (111.321692ms)
+✔ Ground and basement drawing snapshots (1.926303ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16738.671386
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.31
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 28.2s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.28 kB         104 kB
+├ ○ /_not-found                            993 B         104 kB
+└ ƒ /api/hotspots                          123 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-7494a9ede854e6b1.js       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          2.13 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 preview:offline
+> node scripts/standalone.mjs
+
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 test:plans
+> node tests/floor-boards.mjs
+
+PASS all ten floors show four plans
+PASS room and related views
+PASS gallery, navigation and walkthrough playback
+PASS viewport 390 844
+PASS viewport 460 360
+PASS viewport 320 568
+PASS viewport 768 1024
+PASS viewport 900 630
+
+Offline canvas test after updating its visibility assertion for the furnished plans
+PASS • cached orbit, offline banquet deep link, parking and residential plans
+
+Production WebGL checks
+PASS WebGL enabled, furnished ground, zoom, kitchen, courtyard and CAD return
+PASS WebGL enabled, first-click residential plans, room photos and floor switching
+PASS WebGL model toggle and return on both levels
+
+Production common media
+PASS reception Reception 01
+PASS waiting Waiting Area 01
+PASS banquet Banquet Hall 01
+PASS lobby Lobby from entrance
+PASS co-working Coworking
+PASS office-east Office East
+PASS multipurpose Multipurpose room
+PASS indoor-games Indoor games room
+PASS stage Stage
+PASS dining Dining hall
+PASS kitchen Kitchen
+PASS men-1 Washroom
+PASS tot-lot-01 Tot lot 01 · East courtyard
+PASS tot-lot-02 Tot lot 02 · West courtyard
+PASS lift-lobby Lift lobby
+PASS Basement 01 parking render and drawing
+PASS Basement 02 parking render and drawing

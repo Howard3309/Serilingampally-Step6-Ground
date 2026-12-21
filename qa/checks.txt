@@ -1,0 +1,542 @@
+Node 24.24.0, npm 11.21.3, Chromium 158.0.8127.0. Local machine paths and npm proxy configuration warnings omitted.
+
+━━ npm run typecheck (exit 0) ━━
+> serilingampally-tower@1.0.0 typecheck
+> tsc --noEmit
+
+━━ npm test ━━
+> serilingampally-tower@1.0.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ Area schedules match both plans (2.562511ms)
+✔ CAD parameters set the road setbacks and corridor width (0.173784ms)
+✔ Every storey is independently addressable with instanced components (0.980478ms)
+✔ All shared geometry is finite, with valid indices and bounds (6.871838ms)
+✔ Site, lighting states and local maps are present (0.545491ms)
+✔ Each floor isolates its materials while sharing geometry, textures and shader hooks (1.04195ms)
+✔ Level 7 remains opaque, lower floors stay down, upper floors lift, and every material restores (17.508533ms)
+✔ A moving level can reverse, follow night changes, and settle at its original transform (15.011383ms)
+✔ Four wing quadrants and sample inventory match the selected floor's area schedule (3.172488ms)
+✔ Viewer navigation, hover, reset and dismissal never retain another floor’s flat (1.190603ms)
+✔ The documented top level, gateway alignment and fallback views agree with the model (8.015156ms)
+✔ All six comparison cameras are level and paired with the supplied WebP images (2.332655ms)
+✔ The west elevations translate one wing pitch, including every box and screen (27.358013ms)
+✔ Every face has a full schedule and the built walls and glazing clear the rail (29.514539ms)
+✔ Long plants cross slab lines without restarting their texture or sharing floor owners (1.491256ms)
+✔ Gallery cells and stairs stack from the stilt to the camera's terrace target (13.592579ms)
+✔ The CAD corridor establishes each plan extent and the offset north slabs (0.374927ms)
+✔ North fins frame the two different opening patterns (0.366937ms)
+✔ Rendered north blades and west planter axes stay on their traced columns (3.438341ms)
+✔ ingest tolerates missing and empty folders, chooses a named plan, and preserves manual positions (5580.262857ms)
+✔ Quality overrides are explicit, mobile defaults to medium without AO (2.510239ms)
+✔ Normal data is linear, colour is sRGB, panes stay opaque and share the glazing texture (5.939762ms)
+✔ Fading retains each floor's shader hooks and follows the night reflection strength (163.654229ms)
+✔ Active resolution responds to slow frames and stays bounded on recovery (0.456969ms)
+✔ residential schedules, the same four plates and media, original sample values (5.635203ms)
+✔ all imagery has local derivatives, valid coordinates and globally unique photo IDs (2.789029ms)
+✔ transitions reject jumps, missing plans and invalid indices (0.976274ms)
+✔ one-based shot links round trip on every level, preserving flags and fragment (4.713795ms)
+✔ Ground has a single common footprint and no flats (0.917458ms)
+✔ gateway, cars, planting and boundary structures clear the extended envelope (49.39877ms)
+✔ settled lift, opacity and material restoration match the unmodified Step 1.2 capture (211.665593ms)
+✔ critically damped plan flight is monotonic with fixed endpoints (0.637062ms)
+✔ Ground and parking routes reject flats and preserve the logical back stack (2.196812ms)
+✔ Step 1.2 • all ten upper floors and terrace stay frozen (45.3929ms)
+✔ Ground and basement drawing snapshots (1.964343ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5892.611738
+
+━━ npm run build ━━
+> serilingampally-tower@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.31
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 5.2s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.29 kB         104 kB
+├ ○ /_not-found                            994 B         104 kB
+└ ƒ /api/hotspots                          123 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-7494a9ede854e6b1.js       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          2.14 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+━━ Step 1.2 upper structure test on unmodified source ━━
+✔ Step 1.2 • all ten upper floors and terrace stay frozen (35.006067ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 768.8367
+
+━━ Price, status and mock comparison ━━
+Matched 40 mock records to original Step 1.2
+
+━━ npm run ingest:assets, repeated ━━
+> serilingampally-tower@1.0.0 ingest:assets
+> node scripts/ingest-assets.mjs
+
+A1 Flat_A1_4K 8 photos, 72 derivatives
+A2 Flat_A2_4K 8 photos, 72 derivatives
+A3 Flat_A3_4K 8 photos, 72 derivatives
+A4 Flat_A4_4K 8 photos, 72 derivatives
+COMMON Ground-plan 9 photos, 80 derivatives
+BASEMENT Basement-layout 0 photos, 8 derivatives
+All 387 media and JSON checksums confirmed by sha256sum -c.
+
+━━ npm run test:browser ━━
+> serilingampally-tower@1.0.0 test:browser
+> node --import tsx tests/interaction.mjs
+
+{
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  quality: 'medium',
+  mobile: true,
+  glass: true,
+  floors: 10
+}
+Touch orbit passed [ 30.594150249912666, 11.649972681596523, 128.12038246799278 ]
+Pinch passed 81.44518474273598
+Reset passed
+Pointer orbit passed [ -124.64888220109076, 2.6727251889393457, 39.74069061640651 ]
+Wheel passed 125.98023438599755
+Night passed 1
+Day passed
+Most recent sample 0.7 fps  ·  290 calls  ·  1.00×
+Home pose and all materials restored in 7 ms [ -65.70862664273588, 7.8139247767539395, 113.8106798407926 ]
+3D raycast, floor sync, opacity and lift passed 290 resting calls
+Floor 2 settled
+Restoring whole tower
+Home pose and all materials restored in 8762 ms [ -65.70862664273588, 7.8139247767539395, 113.8106798407926 ]
+Flat hit, tooltip, interruption, shared schedule and exact restore passed
+Ground view settled [ -41.76578931976449, 68.18683079232184, 72.34046912004972 ]
+Terrace materials restored [ -27.76856789680023, 137.69715552338488, 48.09657045068407 ]
+Home pose and all materials restored in 6397 ms [ -65.70862664273588, 7.8139247767539395, 113.8106798407926 ]
+Ground, terrace and background dismissal passed
+Floor 2 settled
+Home pose and all materials restored in 1985 ms [ -65.70862664273588, 7.8139247767539395, 113.8106798407926 ]
+Touch floor selection, bottom sheet, flat tap and reset passed
+
+━━ node tests/restore.mjs ━━
+> serilingampally-tower@1.0.0 test:restore
+> node tests/restore.mjs
+
+Level ground restored Step 1.2 positions and opacities after Esc
+Level 1 restored Step 1.2 positions and opacities after Esc
+Level 2 restored Step 1.2 positions and opacities after Esc
+Level 3 restored Step 1.2 positions and opacities after Esc
+Level 4 restored Step 1.2 positions and opacities after Esc
+Level 5 restored Step 1.2 positions and opacities after Esc
+Level 6 restored Step 1.2 positions and opacities after Esc
+Level 7 restored Step 1.2 positions and opacities after Esc
+Level 8 restored Step 1.2 positions and opacities after Esc
+Level 9 restored Step 1.2 positions and opacities after Esc
+Level 10 restored Step 1.2 positions and opacities after Esc
+Offline plan and photo decoded
+
+━━ node tests/cached.mjs ━━
+PASS • cached orbit, offline banquet deep link, parking and residential plans
+
+━━ node tests/spaces.mjs ━━
+PASS Tower overview http://127.0.0.1:3165/?inspect=1&quality=low&stats=1
+PASS Ground, select a zone http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground
+PASS Ground, Reception, render gallery http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground&zone=reception
+PASS Ground, Reception, photo 1, Reception 01 http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground&zone=reception&shot=1
+PASS Ground, Reception, photo 2, Reception 02 http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground&zone=reception&shot=2
+PASS Ground, Reception, render gallery http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground&zone=reception
+PASS Ground, select a zone http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground
+PASS Ground, common area plan http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground&view=plan
+PASS Ground, Kitchen, Render coming soon http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground&zone=kitchen&view=plan
+PASS Ground, common area plan http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground&view=plan
+PASS Ground, select a zone http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground
+PASS Tower overview http://127.0.0.1:3165/?inspect=1&quality=low&stats=1
+PASS Basement 01, parking http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=basement
+Cutaway contrast 50.89579238734886
+PASS Basement 01, parking plan http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=basement&view=plan
+PASS Basement 01, parking http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=basement
+PASS Tower overview http://127.0.0.1:3165/?inspect=1&quality=low&stats=1
+PASS Basement 02, parking http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=basement-2
+Cutaway contrast 50.89579238734886
+PASS Basement 02, parking plan http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=basement-2&view=plan
+PASS Basement 02, parking http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=basement-2
+PASS Tower overview http://127.0.0.1:3165/?inspect=1&quality=low&stats=1
+PASS Ground, select a zone http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground
+PASS Ground, Banquet hall, render gallery http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground&zone=banquet
+PASS Ground, select a zone http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground
+PASS Ground, common area plan http://127.0.0.1:3165/?inspect=1&quality=low&stats=1&level=ground&view=plan
+PASS Tower overview http://127.0.0.1:3165/?inspect=1&quality=low&stats=1
+PASS • Ground, zones, map, shared viewer, both basement cutaways and restoration
+
+━━ node --import tsx tests/showcase.mjs ━━
+OK Tower overview http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa
+OK Floor 1, select a flat http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1
+OK Floor 1, Flat A2, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A2&view=plan
+OK Floor 1, Flat A2, photo 2, Dining and Kitchen http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A2&view=plan&shot=2
+OK Floor 1, Flat A2, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A2&view=plan
+OK Floor 1, select a flat http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1
+OK Tower overview http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa
+OK Floor 7, select a flat http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=7
+OK Floor 7, Flat A3, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=7&flat=A3&view=plan
+OK Floor 7, Flat A3, photo 3, Master Bedroom and Dressing http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=7&flat=A3&view=plan&shot=3
+OK Floor 7, Flat A3, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=7&flat=A3&view=plan
+OK Floor 7, select a flat http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=7
+OK Tower overview http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa
+OK Floor 10, select a flat http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=10
+OK Floor 10, Flat A4, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=10&flat=A4&view=plan
+OK Floor 10, Flat A4, photo 8, Outdoor Living http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=10&flat=A4&view=plan&shot=8
+OK Floor 10, Flat A4, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=10&flat=A4&view=plan
+OK Floor 10, select a flat http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=10
+OK Tower overview http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa
+OK Floor 2, select a flat http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=2
+OK Floor 2, Flat A1, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=2&flat=A1&view=plan
+OK Floor 2, Flat A2, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=2&flat=A2&view=plan
+OK Floor 1, Flat A2, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A2&view=plan
+OK Floor 1, Flat A3, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A3&view=plan
+OK Floor 3, Flat A3, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=3&flat=A3&view=plan
+OK Floor 1, Flat A3, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A3&view=plan
+OK Floor 1, Flat A3, photo 3, Master Bedroom and Dressing http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A3&view=plan&shot=3
+OK Floor 1, Flat A3, photo 4, Master Toilet http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A3&view=plan&shot=4
+OK Floor 2, Flat A3, photo 4, Master Toilet http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=2&flat=A3&view=plan&shot=4
+OK Floor 2, Flat A3, photo 3, Master Bedroom and Dressing http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=2&flat=A3&view=plan&shot=3
+OK Floor 2, Flat A3, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=2&flat=A3&view=plan
+OK Floor 2, select a flat http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=2
+OK Tower overview http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa
+OK Floor 1, select a flat http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1
+OK Floor 1, Flat A2, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A2&view=plan
+OK Floor 1, Flat A2, photo 2, Dining and Kitchen http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A2&view=plan&shot=2
+OK Floor 1, Flat A2, photo 3, Master Bedroom and Dressing http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A2&view=plan&shot=3
+OK Floor 1, Flat A2, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A2&view=plan
+OK Floor 1, Flat A3, photo 3, Master Bedroom and Dressing http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A3&view=plan&shot=3
+OK Floor 1, Flat A3, furnished plan http://127.0.0.1:3166/?quality=low&inspect=1&campaign=qa&level=1&flat=A3&view=plan
+PASS • desktop, mobile, reduced motion, touch, keyboard, history, direct link
+
+━━ node tests/screens.mjs ━━
+460 360 All eight pin hit tests passed
+390 844 All eight pin hit tests passed
+
+━━ node tests/editor.mjs (disposable dev copy) ━━
+PASS a4 8 dots, drag, clipboard and file save
+PASS common 9 dots, drag, clipboard and file save
+
+━━ node tests/metrics.mjs ━━
+overview {
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  lcp: { ms: 444, element: 'H1', asset: 'Serilingampally' },
+  readyMs: 8508,
+  jsEncodedBytes: 599500,
+  jsDecodedBytes: 1928910,
+  jsFiles: 12,
+  lastRenderedFrameCalls: 247,
+  frame: 23,
+  model: [
+    'Basement_02', 'Basement_01',
+    'Ground',      'Floor_01',
+    'Floor_02',    'Floor_03',
+    'Floor_04',    'Floor_05',
+    'Floor_06',    'Floor_07',
+    'Floor_08',    'Floor_09',
+    'Floor_10',    'Terrace'
+  ]
+} 0
+plan {
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  lcp: { ms: 836, element: 'IMG', asset: 'plan-ff7293a2350214-1280.avif' },
+  readyMs: 1030,
+  jsEncodedBytes: 599500,
+  jsDecodedBytes: 1928910,
+  jsFiles: 12,
+  lastRenderedFrameCalls: 1,
+  frame: 20,
+  model: [
+    'Basement_02', 'Basement_01',
+    'Ground',      'Floor_01',
+    'Floor_02',    'Floor_03',
+    'Floor_04',    'Floor_05',
+    'Floor_06',    'Floor_07',
+    'Floor_08',    'Floor_09',
+    'Floor_10',    'Terrace'
+  ]
+} 0
+
+━━ QUALITY=low BENCH_WIDTH=640 BENCH_FRAMES=18 node tests/performance.mjs (paired with Step 1.2) ━━
+../base/preview/Serilingampally.html {
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  quality: 'low',
+  frames: 18,
+  rest: 284,
+  orbitCalls: 284,
+  meanDpr: 0.7200000000000002,
+  fps: 2.020700958710386
+}
+preview/Serilingampally.html {
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  quality: 'low',
+  frames: 18,
+  rest: 247,
+  orbitCalls: 247,
+  meanDpr: 0.7200000000000002,
+  fps: 1.770346692894025
+}
+Change (%) { rest: -13, orbitCalls: -13, fps: -12.4 }
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Active frame rate fell more than 10%
+    at file://<project>/tests/performance.mjs:94:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+━━ QUALITY=low BENCH_WIDTH=640 BENCH_FRAMES=60 node tests/performance.mjs (paired with Step 1.2) ━━
+../base/preview/Serilingampally.html {
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  quality: 'low',
+  frames: 60,
+  rest: 284,
+  orbitCalls: 284,
+  meanDpr: 0.7199999999999994,
+  fps: 1.9025935521104576
+}
+preview/Serilingampally.html {
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  quality: 'low',
+  frames: 60,
+  rest: 247,
+  orbitCalls: 247,
+  meanDpr: 0.7199999999999994,
+  fps: 2.0067090974156807
+}
+Change (%) { rest: -13, orbitCalls: -13, fps: 5.5 }
+
+━━ Step 1.2 comparison ━━
+> serilingampally-tower@1.0.0 preview:offline
+> node scripts/standalone.mjs
+
+
+> serilingampally-tower@1.0.0 compare:renders
+> node --import tsx scripts/compare-renders.mjs
+
+NORTH {
+  View: 'NORTH',
+  Left: 78.3,
+  Right: 81.1,
+  Core: 56.4,
+  Stilt: 65.7,
+  Site: 59.8,
+  Calls: 284
+}
+WEST_SIDE {
+  View: 'WEST_SIDE',
+  Left: 88.8,
+  Right: 85.9,
+  Core: 79.7,
+  Stilt: 76.3,
+  Site: 55.3,
+  Calls: 284
+}
+NORTH_EAST {
+  View: 'NORTH_EAST',
+  Left: 66.8,
+  Right: 77.5,
+  Core: 60.6,
+  Stilt: 61.8,
+  Site: 38.9,
+  Calls: 284
+}
+NORTH_WEST {
+  View: 'NORTH_WEST',
+  Left: 81.2,
+  Right: 92.9,
+  Core: 94.9,
+  Stilt: 77.4,
+  Site: 41.3,
+  Calls: 284
+}
+GATEWAY_VIEW_1 {
+  View: 'GATEWAY_VIEW_1',
+  Left: 51,
+  Right: 47.5,
+  Core: 'N/A',
+  Stilt: 72.1,
+  Site: 17.7,
+  Calls: 268
+}
+GATEWAY_VIEW_2 {
+  View: 'GATEWAY_VIEW_2',
+  Left: 60.9,
+  Right: 64.5,
+  Core: 'N/A',
+  Stilt: 67.8,
+  Site: 19.9,
+  Calls: 298
+}
+┌─────────┬──────────────────┬──────┬───────┬───────┬───────┬──────┬───────┐
+│ (index) │ View             │ Left │ Right │ Core  │ Stilt │ Site │ Calls │
+├─────────┼──────────────────┼──────┼───────┼───────┼───────┼──────┼───────┤
+│ 0       │ 'NORTH'          │ 78.3 │ 81.1  │ 56.4  │ 65.7  │ 59.8 │ 284   │
+│ 1       │ 'WEST_SIDE'      │ 88.8 │ 85.9  │ 79.7  │ 76.3  │ 55.3 │ 284   │
+│ 2       │ 'NORTH_EAST'     │ 66.8 │ 77.5  │ 60.6  │ 61.8  │ 38.9 │ 284   │
+│ 3       │ 'NORTH_WEST'     │ 81.2 │ 92.9  │ 94.9  │ 77.4  │ 41.3 │ 284   │
+│ 4       │ 'GATEWAY_VIEW_1' │ 51   │ 47.5  │ 'N/A' │ 72.1  │ 17.7 │ 268   │
+│ 5       │ 'GATEWAY_VIEW_2' │ 60.9 │ 64.5  │ 'N/A' │ 67.8  │ 19.9 │ 298   │
+└─────────┴──────────────────┴──────┴───────┴───────┴───────┴──────┴───────┘
+
+━━ Step 3 comparison ━━
+> serilingampally-tower@1.0.0 compare:renders
+> node --import tsx scripts/compare-renders.mjs
+
+NORTH {
+  View: 'NORTH',
+  Left: 78.2,
+  Right: 81.1,
+  Core: 55.8,
+  Stilt: 62,
+  Site: 60,
+  Calls: 247
+}
+WEST_SIDE {
+  View: 'WEST_SIDE',
+  Left: 88.8,
+  Right: 85.9,
+  Core: 79.7,
+  Stilt: 66.9,
+  Site: 54.9,
+  Calls: 247
+}
+NORTH_EAST {
+  View: 'NORTH_EAST',
+  Left: 66.9,
+  Right: 77.6,
+  Core: 60.7,
+  Stilt: 59,
+  Site: 39,
+  Calls: 247
+}
+NORTH_WEST {
+  View: 'NORTH_WEST',
+  Left: 81.3,
+  Right: 93,
+  Core: 95,
+  Stilt: 75.2,
+  Site: 41.3,
+  Calls: 247
+}
+GATEWAY_VIEW_1 {
+  View: 'GATEWAY_VIEW_1',
+  Left: 50.9,
+  Right: 47.2,
+  Core: 'N/A',
+  Stilt: 73.1,
+  Site: 19.8,
+  Calls: 231
+}
+GATEWAY_VIEW_2 {
+  View: 'GATEWAY_VIEW_2',
+  Left: 60.9,
+  Right: 64.5,
+  Core: 'N/A',
+  Stilt: 68.2,
+  Site: 19.9,
+  Calls: 261
+}
+┌─────────┬──────────────────┬──────┬───────┬───────┬───────┬──────┬───────┐
+│ (index) │ View             │ Left │ Right │ Core  │ Stilt │ Site │ Calls │
+├─────────┼──────────────────┼──────┼───────┼───────┼───────┼──────┼───────┤
+│ 0       │ 'NORTH'          │ 78.2 │ 81.1  │ 55.8  │ 62    │ 60   │ 247   │
+│ 1       │ 'WEST_SIDE'      │ 88.8 │ 85.9  │ 79.7  │ 66.9  │ 54.9 │ 247   │
+│ 2       │ 'NORTH_EAST'     │ 66.9 │ 77.6  │ 60.7  │ 59    │ 39   │ 247   │
+│ 3       │ 'NORTH_WEST'     │ 81.3 │ 93    │ 95    │ 75.2  │ 41.3 │ 247   │
+│ 4       │ 'GATEWAY_VIEW_1' │ 50.9 │ 47.2  │ 'N/A' │ 73.1  │ 19.8 │ 231   │
+│ 5       │ 'GATEWAY_VIEW_2' │ 60.9 │ 64.5  │ 'N/A' │ 68.2  │ 19.9 │ 261   │
+└─────────┴──────────────────┴──────┴───────┴───────┴───────┴──────┴───────┘
+
+━━ Orbit cache generation ━━
+> serilingampally-tower@1.0.0 preview:offline
+> node scripts/standalone.mjs
+
+
+> serilingampally-tower@1.0.0 render:views
+> node --import tsx scripts/render-views.mjs
+
+day-0.webp
+day-1.webp
+day-2.webp
+day-3.webp
+day-4.webp
+day-5.webp
+day-6.webp
+day-7.webp
+day-8.webp
+day-9.webp
+day-10.webp
+day-11.webp
+day-12.webp
+day-13.webp
+day-14.webp
+day-15.webp
+day-16.webp
+day-17.webp
+day-18.webp
+day-19.webp
+day-20.webp
+day-21.webp
+day-22.webp
+day-23.webp
+night-0.webp
+night-1.webp
+night-2.webp
+night-3.webp
+night-4.webp
+night-5.webp
+night-6.webp
+night-7.webp
+night-8.webp
+night-9.webp
+night-10.webp
+night-11.webp
+night-12.webp
+night-13.webp
+night-14.webp
+night-15.webp
+night-16.webp
+night-17.webp
+night-18.webp
+night-19.webp
+night-20.webp
+night-21.webp
+night-22.webp
+night-23.webp

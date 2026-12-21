@@ -1,0 +1,59 @@
+{
+  "plan": {
+    "src": "/flats/site/plan-cb47f86d1077a6-2048.webp",
+    "w": 2732,
+    "h": 4098
+  },
+  "shots": [
+    {
+      "id": "site-1",
+      "title": "Cutaway · 45 degrees",
+      "room": "Cutaway · 45 degrees",
+      "src": "/flats/site/site-1-bfe5a5e6598690-2048.webp",
+      "thumb": "/flats/site/site-1-bfe5a5e6598690-320.webp",
+      "x": 0.25,
+      "y": 0.2,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "site-2",
+      "title": "Cutaway · Labelled",
+      "room": "Cutaway · Labelled",
+      "src": "/flats/site/site-2-be595cdb0f0ed9-2048.webp",
+      "thumb": "/flats/site/site-2-be595cdb0f0ed9-320.webp",
+      "x": 0.5,
+      "y": 0.2,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "site-3",
+      "title": "Overhead overview · Study",
+      "room": "Overhead overview · Study",
+      "src": "/flats/site/site-3-02b89a80e5f3f2-2048.webp",
+      "thumb": "/flats/site/site-3-02b89a80e5f3f2-320.webp",
+      "x": 0.75,
+      "y": 0.2,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "site-4",
+      "title": "Cutaway · Study",
+      "room": "Cutaway · Study",
+      "src": "/flats/site/site-4-d98778d34bb24e-2048.webp",
+      "thumb": "/flats/site/site-4-d98778d34bb24e-320.webp",
+      "x": 0.25,
+      "y": 0.8,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "site-5",
+      "title": "Site overview · Study",
+      "room": "Site overview · Study",
+      "src": "/flats/site/site-5-0740574af7d83b-2048.webp",
+      "thumb": "/flats/site/site-5-0740574af7d83b-320.webp",
+      "x": 0.5,
+      "y": 0.8,
+      "lookAngleDeg": 0
+    }
+  ]
+}

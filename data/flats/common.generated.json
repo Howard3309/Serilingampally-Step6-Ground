@@ -1,0 +1,219 @@
+{
+  "plan": {
+    "src": "/flats/common/plan-be90d827fbcd0a-2048.webp",
+    "w": 2908,
+    "h": 3940
+  },
+  "shots": [
+    {
+      "id": "common-1",
+      "title": "Reception 01",
+      "room": "Reception 01",
+      "src": "/flats/common/common-1-f3e034cf507568-2048.webp",
+      "thumb": "/flats/common/common-1-f3e034cf507568-320.webp",
+      "x": 0.4044,
+      "y": 0.25178,
+      "lookAngleDeg": 90
+    },
+    {
+      "id": "common-2",
+      "title": "Reception 02",
+      "room": "Reception 02",
+      "src": "/flats/common/common-2-f5662e9a53bf1f-2048.webp",
+      "thumb": "/flats/common/common-2-f5662e9a53bf1f-320.webp",
+      "x": 0.48418,
+      "y": 0.2802,
+      "lookAngleDeg": 52
+    },
+    {
+      "id": "common-3",
+      "title": "Reception 03",
+      "room": "Reception 03",
+      "src": "/flats/common/common-3-dcfc8749cc2b8a-2048.webp",
+      "thumb": "/flats/common/common-3-dcfc8749cc2b8a-320.webp",
+      "x": 0.45392,
+      "y": 0.21117,
+      "lookAngleDeg": 264
+    },
+    {
+      "id": "common-4",
+      "title": "Waiting Area 01",
+      "room": "Waiting Area 01",
+      "src": "/flats/common/common-4-adcb13554570ee-2048.webp",
+      "thumb": "/flats/common/common-4-adcb13554570ee-320.webp",
+      "x": 0.40303,
+      "y": 0.32589,
+      "lookAngleDeg": 265
+    },
+    {
+      "id": "common-5",
+      "title": "Banquet Hall 01",
+      "room": "Banquet Hall 01",
+      "src": "/flats/common/common-5-a1b21ccea3596a-2048.webp",
+      "thumb": "/flats/common/common-5-a1b21ccea3596a-320.webp",
+      "x": 0.44704,
+      "y": 0.74315,
+      "lookAngleDeg": 269
+    },
+    {
+      "id": "common-6",
+      "title": "Banquet Hall 02",
+      "room": "Banquet Hall 02",
+      "src": "/flats/common/common-6-3e4005785b5efa-2048.webp",
+      "thumb": "/flats/common/common-6-3e4005785b5efa-320.webp",
+      "x": 0.25585,
+      "y": 0.72487,
+      "lookAngleDeg": 92
+    },
+    {
+      "id": "common-7",
+      "title": "Banquet Hall 03",
+      "room": "Banquet Hall 03",
+      "src": "/flats/common/common-7-51d16b9d2e61d3-2048.webp",
+      "thumb": "/flats/common/common-7-51d16b9d2e61d3-320.webp",
+      "x": 0.33012,
+      "y": 0.65888,
+      "lookAngleDeg": 189
+    },
+    {
+      "id": "common-8",
+      "title": "Banquet Hall 04",
+      "room": "Banquet Hall 04",
+      "src": "/flats/common/common-8-29204f15836156-2048.webp",
+      "thumb": "/flats/common/common-8-29204f15836156-320.webp",
+      "x": 0.35351,
+      "y": 0.83046,
+      "lookAngleDeg": 338
+    },
+    {
+      "id": "common-9",
+      "title": "Banquet Hall 05",
+      "room": "Banquet Hall 05",
+      "src": "/flats/common/common-9-19a31679238492-2048.webp",
+      "thumb": "/flats/common/common-9-19a31679238492-320.webp",
+      "x": 0.22146,
+      "y": 0.79086,
+      "lookAngleDeg": 33
+    },
+    {
+      "id": "common-10",
+      "title": "Lobby from entrance",
+      "room": "Lobby from entrance",
+      "src": "/flats/common/common-10-ff7a9fc4f1346b-2048.webp",
+      "thumb": "/flats/common/common-10-ff7a9fc4f1346b-320.webp",
+      "x": 0.40532,
+      "y": 0.21136,
+      "lookAngleDeg": 180
+    },
+    {
+      "id": "common-11",
+      "title": "Coworking",
+      "room": "Coworking",
+      "src": "/flats/common/common-11-ac7ace07555e9a-2048.webp",
+      "thumb": "/flats/common/common-11-ac7ace07555e9a-320.webp",
+      "x": 0.35488,
+      "y": 0.25971,
+      "lookAngleDeg": 325
+    },
+    {
+      "id": "common-12",
+      "title": "Office East",
+      "room": "Office East",
+      "src": "/flats/common/common-12-528fcf094deda2-2048.webp",
+      "thumb": "/flats/common/common-12-528fcf094deda2-320.webp",
+      "x": 0.65357,
+      "y": 0.24617,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "common-13",
+      "title": "Dining hall",
+      "room": "Dining hall",
+      "src": "/flats/common/common-13-970340716c56b9-2048.webp",
+      "thumb": "/flats/common/common-13-970340716c56b9-320.webp",
+      "x": 0.5468,
+      "y": 0.65129,
+      "lookAngleDeg": 75
+    },
+    {
+      "id": "common-14",
+      "title": "Stage",
+      "room": "Stage",
+      "src": "/flats/common/common-14-e4e25e7e726e05-2048.webp",
+      "thumb": "/flats/common/common-14-e4e25e7e726e05-320.webp",
+      "x": 0.25401,
+      "y": 0.7417,
+      "lookAngleDeg": 90
+    },
+    {
+      "id": "common-15",
+      "title": "Washroom",
+      "room": "Washroom",
+      "src": "/flats/common/common-15-9cc152cb2703e2-2048.webp",
+      "thumb": "/flats/common/common-15-9cc152cb2703e2-320.webp",
+      "x": 0.19572,
+      "y": 0.28968,
+      "lookAngleDeg": 90
+    },
+    {
+      "id": "common-16",
+      "title": "Tot lot 02 · West courtyard",
+      "room": "Tot lot 02 · West courtyard",
+      "src": "/flats/common/common-16-d7e4a9136932ee-2048.webp",
+      "thumb": "/flats/common/common-16-d7e4a9136932ee-320.webp",
+      "x": 0.45313,
+      "y": 0.51786,
+      "lookAngleDeg": 270
+    },
+    {
+      "id": "common-17",
+      "title": "Indoor games room",
+      "room": "Indoor games room",
+      "src": "/flats/common/common-17-155036f7d5f7e9-2048.webp",
+      "thumb": "/flats/common/common-17-155036f7d5f7e9-320.webp",
+      "x": 0.4361,
+      "y": 0.38057,
+      "lookAngleDeg": 270
+    },
+    {
+      "id": "common-18",
+      "title": "Multipurpose room",
+      "room": "Multipurpose room",
+      "src": "/flats/common/common-18-5aed17cc6d22c2-2048.webp",
+      "thumb": "/flats/common/common-18-5aed17cc6d22c2-320.webp",
+      "x": 0.56907,
+      "y": 0.33077,
+      "lookAngleDeg": 180
+    },
+    {
+      "id": "common-19",
+      "title": "Kitchen",
+      "room": "Kitchen",
+      "src": "/flats/common/common-19-60e80a5e4e942e-2048.webp",
+      "thumb": "/flats/common/common-19-60e80a5e4e942e-320.webp",
+      "x": 0.70269,
+      "y": 0.82146,
+      "lookAngleDeg": 120
+    },
+    {
+      "id": "common-20",
+      "title": "Lift lobby",
+      "room": "Lift lobby",
+      "src": "/flats/common/common-20-aa5552509edf29-2048.webp",
+      "thumb": "/flats/common/common-20-aa5552509edf29-320.webp",
+      "x": 0.49833,
+      "y": 0.57781,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "common-21",
+      "title": "Tot lot 01 · East courtyard",
+      "room": "Tot lot 01 · East courtyard",
+      "src": "/flats/common/common-21-728d3ea291ac10-2048.webp",
+      "thumb": "/flats/common/common-21-728d3ea291ac10-320.webp",
+      "x": 0.61492,
+      "y": 0.5899,
+      "lookAngleDeg": 40
+    }
+  ]
+}

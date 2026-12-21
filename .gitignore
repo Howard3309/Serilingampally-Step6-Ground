@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+.vercel/
+preview/
+test-results/
+.DS_Store
+
+comparison/
+# Source media are kept outside public/. Only ingest derivatives go to the client.
+incoming/
