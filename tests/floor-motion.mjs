@@ -21,7 +21,7 @@ try {
   await page.evaluate(() => {
     window.steps = [];
     const watch = () => {
-      const floor = document.querySelector("#floor-projection");
+      const floor = document.querySelector("#anchor-A1");
       if (!floor || window.steps.length >= 320) return;
       window.steps.push([floor.style.transform, Number(floor.style.opacity)]);
       if (Number(floor.style.opacity) < 1) requestAnimationFrame(watch);
@@ -29,33 +29,30 @@ try {
     document.querySelector('.level-rail [aria-label="Floor 7"]').click();
     requestAnimationFrame(watch);
   });
-  await page.waitForFunction(() => document.querySelector("#floor-projection")?.style.opacity === "1");
+  await page.waitForFunction(() => document.querySelector("#anchor-A1")?.style.opacity === "1");
   const frames = await page.evaluate(() => window.steps);
   assert.ok(new Set(frames.map((f) => f[0])).size >= 3);
   assert.ok(frames.some(([, a]) => a > 0 && a < 1));
   console.log("PASS elapsed-time animation reached full opacity with", frames.length, "sampled frames");
   await page.waitForTimeout(700);
-  const initial = await page.locator("#floor-projection").evaluate((e) => e.style.transform);
-  const box = await page.locator("#floor-projection [data-flat=A4]").boundingBox();
+  const initial = await page.locator("#anchor-A1").evaluate((e) => e.style.transform);
+  const box = await page.locator("#anchor-A4").boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForSelector("#floor-projection [data-flat=A4][data-active=true]");
+  await page.waitForSelector("#anchor-A4[data-active=true]");
   await page.waitForTimeout(360);
-  await page.screenshot({ path: "qa/Floating-hover.jpg", quality: 92 });
+  await page.screenshot({ path: "qa/step7/Floating-hover.jpg", quality: 92 });
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await page.waitForSelector("#plan-A4 img[data-loaded=true]");
   await page.waitForTimeout(1100);
-  await page.screenshot({ path: "qa/Individual-A4.jpg", quality: 88 });
+  await page.screenshot({ path: "qa/step7/Individual-A4.jpg", quality: 88 });
   await page.keyboard.press("Escape");
   await page.waitForSelector("#showcase", { state: "detached" });
   await page.mouse.move(4, 4);
-  await page.waitForFunction(
-    (t) => document.getElementById("floor-projection")?.style.transform === t,
-    initial,
-  );
+  await page.waitForFunction((t) => document.getElementById("anchor-A1")?.style.transform === t, initial);
   await page.click('.level-rail [aria-label="Floor 3"]');
   await page.waitForTimeout(110);
   await page.click('.level-rail [aria-label="Floor 8"]');
-  await page.waitForSelector('main[data-level="8"] #floor-projection');
+  await page.waitForSelector('main[data-level="8"] #anchor-A1');
   await page.waitForTimeout(950);
   await page.click(".back-plans");
   await page.click(".model-toggle");

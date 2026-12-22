@@ -18,8 +18,8 @@ export const flatCentre = (id: FlatId) => {
 export function targetFor(level: Level, selection: Level | null) {
   const distance = selection === null ? 0 : rank(level) - rank(selection);
   const cut = selection !== null && selection !== "terrace";
-  const lift = cut && distance > 0 && !isBasement(level) ? 13 + (distance - 1) * 1.8 : 0;
-  return { lift, opacity: !cut || distance === 0 ? 1 : isBasement(selection) ? 0 : fadedOpacity };
+  const lift = cut && distance > 0 ? 13 + (distance - 1) * 1.8 : 0;
+  return { lift, opacity: !cut || distance === 0 ? 1 : fadedOpacity };
 }
 
 // Exact solution for a critically damped spring. Carry the velocity through a

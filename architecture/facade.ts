@@ -171,7 +171,8 @@ function cladding(b: Batch, m: Surfaces, id: WingId, level: number) {
 function garden(b: Batch, m: Surfaces, id: WingId, face: Face, level: number, run: Garden) {
   const { start, width, length, floor, parapet } = run;
   const u = start + width / 2;
-  const full = (parapet ? storey + finCrown - 0.15 : (length - 1) * storey + 1.52) - slabBottom;
+  const full =
+    (parapet || run.continuation ? storey + finCrown - 0.15 : (length - 1) * storey + 1.52) - slabBottom;
   const offset = (level - floor) * storey;
   const height = Math.min(storey, full - offset);
   const mid = slabBottom + height / 2;
@@ -212,7 +213,7 @@ function garden(b: Batch, m: Surfaces, id: WingId, face: Face, level: number, ru
     for (let i = 0; i < uv.count; i++) uv.setY(i, (offset + uv.getY(i) * height) / full);
     return geom;
   });
-  const long = length === 2 || parapet;
+  const long = length === 2 || parapet || run.continuation;
   const texture = long ? (floor === 7 || parapet ? 0 : 2) : 1;
   b.add(
     "Green walls",

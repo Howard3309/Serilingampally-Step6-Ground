@@ -305,7 +305,6 @@ test("The documented top level, gateway alignment and fallback views agree with 
   const supports = site.getObjectByName("Canopy supports") as T.InstancedMesh;
   assert.equal(supports.count, 2);
   assert.equal((site.getObjectByName("Car bodies") as T.InstancedMesh).count, 2);
-  assert.ok(site.getObjectByName("East neighbour"));
   assert.ok(canopyBounds.min.z > edge.max.z);
   assert.ok(guide.includes("day-" + northFrame + ".webp"));
   for (const period of ["day", "night"]) {
@@ -317,6 +316,10 @@ test("The documented top level, gateway alignment and fallback views agree with 
       assert.equal(bytes.toString("ascii", 8, 8 + "WEBP".length), "WEBP", path);
     }
   }
+});
+
+test("No East neighbour remains in the site geometry", () => {
+  assert.equal(site.getObjectByName("East neighbour"), undefined);
 });
 
 test("All six comparison cameras are level and paired with the supplied WebP images", () => {

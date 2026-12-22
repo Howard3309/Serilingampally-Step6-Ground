@@ -3019,3 +3019,166 @@ main[data-night="true"] .ground-projection img {
     max-height: calc(100dvh - var(--top) * 2 - 55px);
   }
 }
+.room-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.space-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  background: #133e35ed;
+  color: #fff;
+  border: 2px solid white;
+  box-shadow:
+    0 1px 0 5px #fffbeb4d,
+    0 3px 12px #1c120b5c;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+.space-pin span {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 9px);
+  padding: 7px 10px;
+  white-space: nowrap;
+  background: #14352d;
+  color: white;
+  border-radius: 8px;
+}
+.space-pin:is(:hover, :focus-visible) {
+  background: #b56a41;
+  z-index: 4;
+}
+.space-pin:is(:hover, :focus-visible) span {
+  display: block;
+}
+.model-room-bar {
+  position: absolute;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  left: 50%;
+  translate: -50%;
+  bottom: var(--top);
+  padding: 9px 12px;
+  border-radius: 22px;
+  z-index: 7;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.model-room-bar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.exit-flat {
+  padding: 10px;
+}
+.open-flat-plan {
+  background: #163a30;
+  color: #fff;
+  padding: 12px 17px;
+}
+.room-film {
+  display: flex;
+  gap: 5px;
+}
+.model-room-bar .room-film img {
+  width: 47px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.room-film button:hover {
+  outline: 2px solid #b47145;
+  outline-offset: 1px;
+}
+.model-room-bar small {
+  display: block;
+  opacity: 0.75;
+  font-size: 11px;
+}
+@media (max-width: 1060px) {
+  .model-room-bar .room-film {
+    display: none;
+  }
+}
+@media (max-width: 800px), (max-height: 584px) {
+  .model-room-bar {
+    bottom: calc(var(--top) + 60px);
+    padding: 6px 10px;
+    gap: 12px;
+  }
+  .space-pin {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+  .model-room-bar button {
+    font-size: 12px;
+  }
+  .exit-flat {
+    padding: 6px;
+  }
+  .open-flat-plan {
+    padding: 11px;
+  }
+}
+@media (max-height: 480px) {
+  .model-room-bar {
+    bottom: var(--top);
+  }
+}
+
+/* The source photographs already contain perspective and natural lighting. */
+.angled-flats, .angle-art, .lifted-region {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  user-select:none;
+}
+.angled-flats {z-index:2; overflow:hidden}
+.angle-art {display:block; opacity:0}
+.angled-flats .angle-art {
+  inset:0 auto auto 0;
+  visibility:hidden;
+  filter: brightness(var(--exposure,1)) drop-shadow(0 5px 6px #120e0b66);
+}
+.angled-flats img {display:block;width:100%;height:auto}
+.angled-flats .angle-art[data-raised=true] {
+  z-index:1;
+  filter: brightness(var(--exposure,1)) drop-shadow(0 0 2px #ffca83) drop-shadow(0 0 5px #ffca83) drop-shadow(0 12px 8px #19100494);
+}
+main[data-night=true] .angled-flats img {filter:brightness(.83) saturate(.88)}
+.selection-bar .angle-reset {font-size:13px;font-weight:750;letter-spacing:-.02em;}
+.ground-projection[data-angled=true] .angle-art {
+  filter:drop-shadow(0 20px 22px #160f0a80);
+}
+.ground-projection:not([data-angled=true]) :is(.photo-edge,.lifted-region,.angle-art),
+.ground-projection[data-angled=true] .model-edge {display:none}
+.lifted-region {
+  transform:translateY(-32px);
+  filter:drop-shadow(0 0 3px #ffd999) drop-shadow(0 24px 18px #140d087a);
+  animation:room-rise .2s ease-out;
+}
+.ground-projection .zone-footprints polygon.photo-edge {transform:translateY(-13px)}
+@keyframes room-rise {from {transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.lifted-region{animation:none}}
+@media (max-width: 600px) {
+  .selection-bar[data-residential="true"]:not(:has(.status-key)){gap:7px;padding-left:14px}
+  .selection-bar[data-residential="true"] .level-caption span {display:none}
+}

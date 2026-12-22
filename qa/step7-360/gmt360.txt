@@ -1,0 +1,2 @@
+PASS Ground animated to rest and all 31 polygons have exposed hit positions
+PASS Rear service link, zoom over room, night and dining after zoom

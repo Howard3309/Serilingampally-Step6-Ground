@@ -132,24 +132,4 @@ const pi = Math.PI;
 export function streetContext(b: Batch, m: Surfaces) {
   vehicle(b, m, -10.6, 35.8, 0.145, false);
   vehicle(b, m, 15.17, 37.72, pi, true);
-  // Concrete neighbour beyond the east road. Window strips, reveals and
-  // the end stair bay use one box batch, independent of the tower levels.
-  const grey = 0x727783,
-    greyBlue = 0x454e5a;
-  const wall = (x: number, y: number, z: number, w: number, h: number, d: number, tint: number) =>
-    b.add("East neighbour", b.shapes.box, m.neighbour, [x, y, z], [w, h, d], 0, tint, false);
-  wall(-55.25, 15.72, -9, 35, 31.44, 14, grey);
-  wall(-39.52, 16.14, -1.63, 3.22, 32.28, 2.38, 0x4a515a);
-  for (let j = 0; j < 10; j++) {
-    const y = 1.93 + j * 2.96;
-    wall(-39.52, y, -0.39, 2.84, 2.58, 0.13, 0x3b5056);
-    wall(-55.25, y + 0.98, -1.94, 35, 0.37, 0.29, 0xbcbabb);
-    wall(-37.73, y + 1.01, -9, 0.075, 0.083, 14, 0x6d6c6e);
-    for (let col = 0; col < 8; col++) {
-      const x = -45.1 - 3.85 * col;
-      wall(x, y, -1.94, 3.36, 1.61, 0.175, greyBlue);
-      for (const u of [-1.66, -0.55, 0.55, 1.66]) wall(x + u, y, -1.82, 0.08, 1.63, 0.109, 0xb3b2af);
-      if (!j) wall(x + 1.87, 15.72, -1.88, 0.31, 31.44, 0.24, 0xaba9a7);
-    }
-  }
 }

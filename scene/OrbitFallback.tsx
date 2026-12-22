@@ -3,8 +3,6 @@ import { initial, orbitFrames, orbitStep, northFrame } from "./viewpoints";
 import { projectedSection } from "./projected";
 import { asset } from "@/lib/asset";
 
-import { basementPlan } from "@/data/basement";
-import { isBasement } from "@/data/levels";
 import { showingPlans, useViewer } from "@/lib/viewer";
 
 // A reduced, fixed-elevation orbit for devices without WebGL 2. These frames
@@ -37,12 +35,18 @@ export function OrbitFallback({ onReady }: { onReady: () => void }) {
       }
       return cache.get(url)!;
     }
-    const plans = new Map<string, HTMLImageElement>();
     function draw() {
       if (loaded && showingPlans(useViewer.getState())) return;
       const i = Math.round(angle);
-      const image = frame(i);
-      if (!image.complete || !image.naturalWidth) return;
+      let image = frame(i);
+      if (!image.complete || !image.naturalWidth) {
+        // The live section has its own camera. A slow cached sky frame must
+        // not block an orbit or an initial section render.
+        if (!loaded || !useViewer.getState().selectedFloor) return;
+        const previous = Array.from(cache.values()).find((img) => img.complete && img.naturalWidth);
+        if (!previous) return;
+        image = previous;
+      }
       const w = canvas.width,
         h = canvas.height,
         iw = image.naturalWidth,
@@ -63,32 +67,15 @@ export function OrbitFallback({ onReady }: { onReady: () => void }) {
         ctx.drawImage(canvas, left, 0, src, h, 0, 0, left + src + 1, h);
         ctx.drawImage(canvas, w - left - src, 0, src, h, w - left - src, 0, left + src + 1, h);
       }
-      const level = useViewer.getState().selectedFloor;
-      let heading = initial.a + i * orbitStep;
-      const plan = isBasement(level) ? basementPlan : null;
-      if (plan) {
-        let sheet = plans.get(plan.src);
-        if (!sheet) {
-          sheet = new Image();
-          sheet.onload = () => {
-            if (!disposed) draw();
-          };
-          sheet.src = asset(plan.src);
-          plans.set(plan.src, sheet);
-        }
-        if (sheet.naturalWidth) {
-          const ratio = Math.min((w * 0.94) / plan.w, (h * 0.84) / plan.h) * zoom;
-          ctx.fillStyle = "#e9e7df";
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(
-            sheet,
-            (w - plan.w * ratio) / 2,
-            (h - plan.h * ratio) / 2 + shift * h,
-            plan.w * ratio,
-            plan.h * ratio,
-          );
-        }
-      } else heading = section.render(i, dw, dh, left, top, zoom, shift);
+      const heading = section.render(
+        useViewer.getState().selectedFloor && useViewer.getState().selectedFloor !== "terrace" ? angle : i,
+        dw,
+        dh,
+        left,
+        top,
+        zoom,
+        shift,
+      );
       if (needle) needle.style.transform = "rotate(" + heading + "rad)";
       if (!loaded) {
         loaded = true;
@@ -109,6 +96,7 @@ export function OrbitFallback({ onReady }: { onReady: () => void }) {
       draw();
     }
     function constrain() {
+      angle = ((angle % count) + count) % count;
       const limit = 0.48 * (1 - 1 / zoom);
       shift = Math.min(limit, Math.max(-limit, shift));
     }
@@ -116,19 +104,20 @@ export function OrbitFallback({ onReady }: { onReady: () => void }) {
     const stop = useViewer.subscribe((state, last) => {
       // Markers mount on the next React commit when leaving the plan board.
       if (
-        state.modelView &&
+        (state.modelView || state.selectedFloor === "basement" || state.selectedFloor === "basement-2") &&
         (!last.modelView || state.selectedFloor !== last.selectedFloor || state.route !== last.route)
       ) {
         requestAnimationFrame(() => {
           if (!disposed) draw();
         });
       }
-      if (state.selectedFloor !== last.selectedFloor) {
+      if (state.selectedFloor !== last.selectedFloor || state.selectedFlat !== last.selectedFlat) {
         if (last.selectedFloor === null) saved = { angle, zoom, shift };
         if (state.selectedFloor === null) ({ angle, zoom, shift } = saved);
         else {
           zoom = 1;
           shift = 0;
+          if (state.selectedFloor !== "terrace") angle = 0;
         }
       }
       if (state.action === last.action) {
@@ -136,13 +125,14 @@ export function OrbitFallback({ onReady }: { onReady: () => void }) {
         return;
       }
       switch (state.action?.type) {
+        case "render":
         case "reset":
           angle = 0;
           zoom = 1;
           shift = 0;
           break;
         case "north":
-          angle = northFrame;
+          angle = state.selectedFloor && state.selectedFloor !== "terrace" ? 0 : northFrame;
           break;
         case "closer":
           scale(1.22);
@@ -152,9 +142,11 @@ export function OrbitFallback({ onReady }: { onReady: () => void }) {
           return;
         case "left":
           angle--;
+          constrain();
           break;
         case "right":
           angle++;
+          constrain();
           break;
         case "up":
           shift -= 0.09;

@@ -83,7 +83,7 @@ try {
     await check(label + ", parking", "level=" + key);
     await page.waitForFunction(
       (s) =>
-        window.tower.scene.getObjectByName(s).visible &&
+        window.tower.scene.getObjectByName("Parking")?.visible &&
         !window.tower.scene.getObjectByName("Site").visible &&
         !window.tower.moving,
       label.replace(" ", "_"),
@@ -91,7 +91,7 @@ try {
     await snap(key);
     assert.equal(
       await page.evaluate(
-        (s) => window.tower.scene.getObjectByName(s).getObjectByName("Parking bays").material.opacity,
+        (s) => window.tower.scene.getObjectByName("Parking").children[0].material.uniforms.fade.value,
         label.replace(" ", "_"),
       ),
       1,

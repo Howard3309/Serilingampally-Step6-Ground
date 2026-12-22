@@ -1,0 +1,110 @@
+
+> serilingampally-tower@1.0.0 typecheck
+> tsc --noEmit
+
+
+> serilingampally-tower@1.0.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ Area schedules match both plans (8.204028ms)
+✔ CAD parameters set the road setbacks and corridor width (0.181769ms)
+✔ Every storey is independently addressable with instanced components (4.793852ms)
+✔ All shared geometry is finite, with valid indices and bounds (38.714185ms)
+✔ Site, lighting states and local maps are present (15.256171ms)
+✔ Each floor isolates its materials while sharing geometry, textures and shader hooks (3.172493ms)
+✔ Level 7 remains opaque, lower floors stay down, upper floors lift, and every material restores (95.295074ms)
+✔ A moving level can reverse, follow night changes, and settle at its original transform (190.365231ms)
+✔ Four wing quadrants and sample inventory match the selected floor's area schedule (10.145593ms)
+✔ Viewer navigation, hover, reset and dismissal never retain another floor’s flat (1.16864ms)
+✔ The documented top level, gateway alignment and fallback views agree with the model (55.762205ms)
+✔ No East neighbour remains in the site geometry (0.176112ms)
+✔ All six comparison cameras are level and paired with the supplied WebP images (4.059845ms)
+✔ Every supplied common view is reachable and has all its responsive assets (9.81077ms)
+✔ The furnished plan registration keeps the zones within the image and tracks the two courts (5.714744ms)
+✔ Gallery deep links keep the level and step back once (11.254677ms)
+✔ Ground and residential levels open the furnished cutaway on first click and on reselect (0.467667ms)
+✔ The west elevations translate one wing pitch, including every box and screen (4.713382ms)
+✔ Every face has a full schedule and the built walls and glazing clear the rail (53.267328ms)
+✔ Long plants cross slab lines without restarting their texture or sharing floor owners (0.766319ms)
+✔ Gallery cells and stairs stack from the stilt to the camera's terrace target (32.469587ms)
+✔ The CAD corridor establishes each plan extent and the offset north slabs (0.302417ms)
+✔ North fins frame the two different opening patterns (0.307603ms)
+✔ Rendered north blades and west planter axes stay on their traced columns (4.103993ms)
+✔ ingest tolerates missing and empty folders, chooses a named plan, and preserves manual positions (8631.589921ms)
+✔ Quality overrides are explicit, mobile defaults to medium without AO (1.325067ms)
+✔ Normal data is linear, colour is sRGB, panes stay opaque and share the glazing texture (7.370563ms)
+✔ Fading retains each floor's shader hooks and follows the night reflection strength (206.615977ms)
+✔ Active resolution responds to slow frames and stays bounded on recovery (0.191819ms)
+✔ residential schedules, the same four plates and media, original sample values (18.835244ms)
+✔ all imagery has local derivatives, valid coordinates and globally unique photo IDs (33.69327ms)
+✔ transitions reject jumps, missing plans and invalid indices (8.062368ms)
+✔ one-based shot links round trip on every level, preserving flags and fragment (21.784162ms)
+✔ Ground has a single common footprint and no flats (2.857356ms)
+✔ gateway, cars, planting and boundary structures clear the extended envelope (202.414117ms)
+✔ settled lift, opacity and material restoration match the unmodified Step 1.2 capture (1154.520642ms)
+✔ critically damped plan flight is monotonic with fixed endpoints (5.952056ms)
+✔ Ground and parking routes reject flats and preserve the logical back stack (13.481935ms)
+✔ Eleven identical schedules with mock prices and an unchanged stilt (4.193377ms)
+✔ Cutaway poses match the apartment and Ground reference directions at 45 degrees (0.845124ms)
+✔ Procedural fallback includes solid objects and eight room anchors inside each flat (6.56186ms)
+✔ GLB has priority and uses the matching world centre without changing scale (1.940436ms)
+✔ Both basements expose the recorded bays, stair and lift pairs and ramp (72.438777ms)
+✔ Every flat click has one step to its own furnished plan, photo and return (17.076504ms)
+✔ The 45° renders return after a full orbit, with geometry in between (3.529335ms)
+✔ Five full-resolution cutouts, responsive copies, and a matching pick region for every Ground zone (108.031772ms)
+✔ Ground hit regions stay on site and never intercept an adjacent room (51.595874ms)
+✔ Stilt entrance, rear door, tables, drive widths and gate agree with the trace (1.149179ms)
+✔ Independently registered lift and stair centres and ramp axis match the basement sheet (0.598617ms)
+✔ Selecting Ground lifts every residential level and the roof while the cutaway stays solid (1.715503ms)
+✔ Step 7 • eleven residential levels and raised terrace (51.419281ms)
+✔ Ground and basement drawing snapshots (11.593483ms)
+✔ Every Step 6 residential mesh, instance transform, UV and tint is unchanged (16.17699ms)
+✔ Each supplied furnished image registers with its own tower footprint and opens eight views (22.08544ms)
+✔ Both landings and lift openings connect to the passage on the drawing side (1.272129ms)
+✔ All four spatial centres land on the correct volume at every residential level (70.370203ms)
+✔ A flat returns to the selected view. New floor clicks restore the floating cutaway (6.503121ms)
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10790.693146
+
+> serilingampally-tower@1.0.0 prebuild
+> node scripts/flat-assets.mjs
+
+
+> serilingampally-tower@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.31
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 14.3s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.28 kB         104 kB
+├ ○ /_not-found                            994 B         104 kB
+└ ƒ /api/hotspots                          123 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/0cb801c2-fa1369142e8145f0.js  54.2 kB
+  ├ chunks/251-62927d6777d7e64a.js       46.4 kB
+  └ other shared chunks (total)          2.18 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

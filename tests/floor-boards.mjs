@@ -16,7 +16,7 @@ page.on("response", (r) => {
   if (r.status() >= 400) errors.push(r.url().slice(0, 150));
 });
 page.setDefaultTimeout(25000);
-mkdirSync("qa", { recursive: true });
+mkdirSync("qa/step7/software", { recursive: true });
 const click = (s) => page.locator(s).click();
 const wait = (s) => page.locator(s).first().waitFor();
 const screen = async (name) => {
@@ -53,30 +53,22 @@ const screen = async (name) => {
     });
     assert.deepEqual(issues, [], name + " must fit without overlap");
   }
-  await page.screenshot({ path: "qa/" + name + ".jpg", quality: 88 });
+  await page.screenshot({ path: "qa/step7/software/" + name + ".jpg", quality: 88 });
 };
 const esc = () => page.keyboard.press("Escape");
 try {
   await page.goto(url, { timeout: 90000 });
   await wait("main[data-ready=true]");
-  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
     await click('.level-rail [aria-label="Floor ' + n + '"]');
-    await page.waitForFunction(() => {
-      const img = Array.from(document.querySelectorAll(".flat-mini img"));
-      return img.length === 4 && img.every((im) => im.naturalWidth > 0);
-    });
+    await wait("#anchor-A3");
     assert.equal(await page.locator(".level-caption strong").innerText(), "Floor " + n);
     assert.equal(await page.locator(".marker-anchor").count(), 4);
-    await page.waitForFunction(
-      () =>
-        document.querySelector("#floor-projection")?.style.opacity === "1" &&
-        document.querySelector(".shared-passage")?.naturalWidth > 0,
-    );
+    assert.equal(await page.locator("#floor-projection").count(), 0);
   }
   await screen("Floating-floor");
   for (const id of ["A1", "A2", "A3", "A4"]) {
-    const rect = await page.locator("#floor-projection [data-flat=" + id + "] img").boundingBox();
-    await page.mouse.click(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    await click("#anchor-" + id + " button");
     await wait("#plan-" + id + " img[data-loaded=true]");
     await click("#plan-" + id + " .plan-pin:nth-of-type(1)");
     await wait(".photo-surface img[data-loaded=true]");
@@ -84,16 +76,16 @@ try {
     await wait("#plan-" + id);
     await esc();
     await page.locator("#showcase").waitFor({ state: "detached" });
-    await wait("#floor-projection");
+    await wait("#anchor-A3");
   }
-  console.log("PASS four floating image hits into their plans, render and back");
+  console.log("PASS four spatial hit targets into their plans, render and back");
   await click(".back-plans");
   await wait(".overhead-floor");
   await screen("Furnished-floor");
   await click(".expand-plate");
   assert.ok(await page.locator(".plan-scroll").evaluate((el) => el.scrollHeight > el.clientHeight));
   await click(".expand-plate");
-  console.log("PASS all ten floors show four plans");
+  console.log("PASS all eleven floors show four plans");
   for (const flat of ["A2", "A3", "A1", "A4"]) {
     await click("#anchor-" + flat + " button");
     await wait("#plan-" + flat + " img[data-loaded=true]");
@@ -167,7 +159,7 @@ try {
       await click(".sheet-trigger");
       await click('dialog [aria-label="Floor 3"]');
     } else await click('.level-rail [aria-label="Floor 3"]');
-    await wait(".flat-mini img");
+    await wait("#anchor-A3");
     await screen("Floating-" + w);
     await click(".back-plans");
     await wait(".overhead-floor");

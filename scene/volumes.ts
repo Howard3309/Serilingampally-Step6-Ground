@@ -1,8 +1,7 @@
 import * as T from "three";
-import layout from "@/data/typical-layout.json";
 import { flatCentre } from "@/architecture/selection";
 import { floorplates, flatIds, flatsForFloor } from "@/data/flats";
-import { wing, storey, halfX, corridor } from "@/data/project";
+import { wing, storey } from "@/data/project";
 
 // Invisible boxes keep ray hits on all four residences without a draw call.
 export function createVolumes() {
@@ -43,56 +42,13 @@ export function createVolumes() {
 }
 
 const point = new T.Vector3();
-const local = new T.Matrix4(),
-  screen = new T.Matrix4();
-// The apartment buttons and the artwork use the same Camera as the 3D scene.
-// This homography maps PDF north to +Z, left to +X, with the deck at the
-// upper face of the original flat pick volumes. No new WebGL passes.
-export function floorMatrix(camera: T.Camera, width: number, height: number, base: number) {
-  const scale = corridor / layout.corridor[2];
-  local.set(
-    -scale,
-    0,
-    0,
-    halfX,
-    0,
-    0,
-    scale,
-    base + storey - 0.06,
-    0,
-    -scale,
-    0,
-    wing.gap / 2 + wing.eastDepth,
-    0,
-    0,
-    0,
-    1,
-  );
-  screen.set(width / 2, 0, 0, width / 2, 0, -height / 2, 0, height / 2, 0, 0, 0, 0, 0, 0, 0, 1);
-  const a = screen
-    .multiply(camera.projectionMatrix)
-    .multiply(camera.matrixWorldInverse)
-    .multiply(local).elements;
-  const den = a[15] || 1;
-  for (let i = 0; i < 16; i++) a[i] /= den;
-  a[2] = a[6] = a[8] = a[9] = a[11] = a[14] = 0;
-  a[10] = 1;
-  return a;
-}
-
 export function positionLabels(camera: T.Camera, width: number, height: number, base: number, alpha: number) {
-  const sheet = document.getElementById("floor-projection");
-  if (sheet) {
-    const a = floorMatrix(camera, width, height, base);
-    sheet.style.transform = "matrix3d(" + a.join(",") + ")";
-    sheet.style.opacity = String(alpha * T.MathUtils.smoothstep(camera.position.y - base - storey, 0, 15));
-  }
   const p = flatIds.map((id) => {
     const node = document.querySelector<HTMLElement>(".marker-anchor#anchor-" + id);
     point.copy(flatCentre(id));
     point.z = Math.sign(point.z) * (wing.gap / 2 - 1.32);
     point.x = Math.sign(point.x) * 12.48;
-    point.y = base + storey - 0.06;
+    point.y = base + 1.45;
     point.project(camera);
     return { node, x: (point.x + 1) * width * 0.5, y: (1 - point.y) * height * 0.5, z: point.z };
   });

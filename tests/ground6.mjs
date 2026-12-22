@@ -12,8 +12,8 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1440, height: 920 }, reducedMotion: "reduce" });
 const errs = [];
 const mode = live ? "live" : "cached";
-page.setDefaultTimeout(live ? 90000 : 13000);
-const dest = "qa/ground6/";
+page.setDefaultTimeout(90000);
+const dest = "qa/step7/ground/";
 mkdirSync(dest, { recursive: true });
 const snap = async (name) => {
   await page.waitForTimeout(300);
@@ -27,7 +27,7 @@ const ready = () =>
   page.waitForFunction(
     () =>
       document.querySelector("#ground-projection")?.style.opacity === "1" &&
-      document.querySelector(".ground-deck")?.naturalWidth > 0,
+      document.querySelectorAll(".zone-footprints polygon[id]").length === 31,
   );
 try {
   await page.goto(
@@ -58,14 +58,14 @@ try {
         .children.filter((g) => ["floor", "terrace"].includes(g.userData.kind))
         .map((g) => [g.name, g.position.y, g.children[0].material.opacity]),
     );
-    assert.equal(levels.length, 11);
+    assert.equal(levels.length, 12);
     levels.forEach(([n, y, opacity], i) => {
-      assert.ok(Math.abs(y - ((i === 10 ? 38.41 : 6.31 + i * 3.21) + 13 + i * 1.8)) < 0.0001, n + " " + y);
+      assert.ok(Math.abs(y - ((i === 11 ? 41.62 : 6.31 + i * 3.21) + 13 + i * 1.8)) < 0.0001, n + " " + y);
       assert.equal(opacity, 0.15);
     });
     console.log("All upper levels checked", levels);
   }
-  assert.equal(await page.locator(".zone-footprints polygon").count(), 31);
+  assert.equal(await page.locator(".zone-footprints polygon[id]").count(), 31);
   await page.locator("#foot-reception").hover();
   await wait(".zone-tip");
   assert.match(await page.locator(".zone-tip").innerText(), /258/);

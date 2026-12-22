@@ -23,7 +23,7 @@ export function ResponsiveImage({
       <img
         alt={alt}
         loading="eager"
-        decoding="async"
+        decoding={plan ? "sync" : "async"}
         fetchPriority="high"
         sizes={sizes}
         srcSet={sources(src, "webp")}

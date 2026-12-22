@@ -1,3 +1,5 @@
+import { AngledImage } from "./AngledImage";
+import { groundPhotoPoints, groundRegions } from "@/data/angledGround";
 import { useGroundGestures } from "./useGroundGestures";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
@@ -25,7 +27,8 @@ import {
   groundGallery,
 } from "@/data/gallery";
 import { zones, findZone, groundPlan, groundUV, commonShots, type Zone } from "@/data/common";
-import { basementPlan, printedParking } from "@/data/basement";
+import { parkingTargets } from "@/architecture/sectionRooms";
+import { basementPlan, printedParking, bays } from "@/data/basement";
 import { levelLabel, isBasement } from "@/data/levels";
 import { useViewer } from "@/lib/viewer";
 import type { Route } from "@/lib/navigation";
@@ -124,25 +127,15 @@ function Walkthrough() {
   );
 }
 
-function mask(points: XY[]) {
-  return (
-    "polygon(" +
-    points
-      .map((p) =>
-        furnishedUV(p)
-          .map((v) => v * 100 + "%")
-          .join(" "),
-      )
-      .join(",") +
-    ")"
-  );
-}
-const footprintMask = mask(outline);
-const siteMask = mask(plot);
 function Directory({ live, furnished }: { live: boolean; furnished: boolean }) {
   const [highlight, set] = useState(""),
     [tip, move] = useState<[number, number] | null>(null);
   const active = findZone(highlight);
+  useEffect(() => {
+    const store = useViewer.getState();
+    store.hoverSpace(furnished ? null : highlight || null);
+    return () => store.hoverSpace(null);
+  }, [highlight, furnished]);
   const [expanded, toggle] = useState(false);
   const gestureLayer = useGroundGestures(!furnished);
   const overlay = (
@@ -162,6 +155,8 @@ function Directory({ live, furnished }: { live: boolean; furnished: boolean }) {
           key={z.id}
           id={"foot-" + z.id}
           data-static={furnished ? true : undefined}
+          data-model={furnished ? undefined : path(z, furnishedUV)}
+          data-photo={furnished ? undefined : groundPhotoPoints(z.id)}
           points={path(z, furnishedUV)}
           data-lit={highlight === z.id}
           data-gallery={!!z.image}
@@ -170,7 +165,12 @@ function Directory({ live, furnished }: { live: boolean; furnished: boolean }) {
           onClick={() => openZone(z.id)}
         />
       ))}
-      {active && !furnished && <polygon className="room-edge" points={path(active, furnishedUV)} />}
+      {active && !furnished && (
+        <>
+          <polygon className="room-edge model-edge" points={path(active, furnishedUV)} />
+          <polygon className="room-edge photo-edge" points={groundPhotoPoints(active.id)} />
+        </>
+      )}
     </svg>
   );
   const tooltip = tip && active && (
@@ -225,21 +225,23 @@ function Directory({ live, furnished }: { live: boolean; furnished: boolean }) {
           data-live={live}
           style={{ width: paper[2], height: paper[3] }}
         >
-          <img
-            className="ground-site"
-            src={asset(furnishedGround.src)}
-            style={{ clipPath: siteMask }}
-            alt=""
-          />
-          <img
-            className="ground-deck"
-            src={asset(furnishedGround.src)}
-            style={{ clipPath: footprintMask }}
-            alt="Ground cutaway with reception, courts, halls and circulation"
-          />
+          <AngledImage id="ground" />
           {active && (
-            <div className="raised-room" key={active.id}>
-              <img src={asset(furnishedGround.src)} alt="" style={{ clipPath: mask(active.polygon) }} />
+            <div key={active.id} className="lifted-region">
+              <picture>
+                <source media="(max-width: 760px)" srcSet={asset("/flats/angled/ground-1440.webp")} />
+                <img
+                  alt=""
+                  draggable={false}
+                  src={asset("/flats/angled/ground-4096.webp")}
+                  style={{
+                    clipPath:
+                      "polygon(" +
+                      groundRegions[active.id].map(([x, y]) => x / 12 + "% " + y / 8.74 + "%").join(",") +
+                      ")",
+                  }}
+                />
+              </picture>
             </div>
           )}
           {overlay}
@@ -536,6 +538,7 @@ export function SharedSpaces({
   live: boolean;
   furnished: boolean;
 }) {
+  const hovered = useViewer((s) => s.hoveredSpace);
   if (route.step === "gallery")
     return (
       <section className="showcase shared">
@@ -552,9 +555,11 @@ export function SharedSpaces({
   if (route.step === "level" && isBasement(route.level))
     return (
       <aside className="parking-card frosted">
-        <small>BASEMENT 01 &amp; 02</small>
-        <h2>Parking</h2>
-        <p>{printedParking} spaces on the shared drawing</p>
+        <small>{levelLabel(route.level)} · 3D</small>
+        <h2>{parkingTargets.find((item) => item.id === hovered)?.title ?? "Parking"}</h2>
+        <p>
+          {printedParking} listed · {bays.length} marked bays
+        </p>
         <button className="open-drawing" onClick={drawing}>
           <Map size={17} />
           View parking plan

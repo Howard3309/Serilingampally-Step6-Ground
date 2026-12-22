@@ -1,18 +1,37 @@
-# Serilingampally · Step 6
+# Serilingampally · Step 7
 
 An interactive full-screen floor selector for Uma Shankar Galla’s proposed apartment building in Serilingampally, Hyderabad. Architecture by SGA, Sidharth Gupta Architects.
 
-**Basement 02 → Basement 01 → Ground → Floor_01 … Floor_10 → Terrace**. Ground occupies the original 6.31 m zone. Each residential storey is 3.21 m high. The terrace datum stays at 38.41 m. The single residential count is `FLOOR_COUNT` in `data/project.ts`.
+**Basement 02 → Basement 01 → Ground → Floor_01 … Floor_11 → Terrace**. Ground occupies the original 6.31 m zone. Each residential storey is 3.21 m high. The terrace datum is 41.62 m. The single residential count is `FLOOR_COUNT` in `data/project.ts`.
 
 ## Open the viewer
 
-For local use, extract this project, run `npm ci` and `npm run dev`, then visit [the viewer](http://localhost:3000/). For the single-file copy, open `Serilingampally-Step6.html` directly in a desktop browser. Run `npm run preview:offline` to recreate it as `preview/Serilingampally.html`.
+For local use, extract this project, run `npm ci` and `npm run dev`, then visit [the viewer](http://localhost:3000/). For the single-file copy, open `Serilingampally-Step7-360.html` directly in a desktop browser. Run `npm run preview:offline` to recreate it as `preview/Serilingampally.html`.
+
+## Step 7 in use
+
+Select any of the eleven residential levels. The four 45° views surround the existing central passage, with A2 and A3 at the back and A1 and A4 at the front. Each apartment lifts on hover as the other three dim. Click the render or its badge, or press **1–4**, to open the matching furnished plan in one step. Choose any of the eight room markers to open the existing gallery. **Esc** returns first to the flat and then to the floor.
+
+- Drag horizontally in either direction for a full 360° turn. The left and right arrows move in 15° steps. Live 3D keeps elevation between 30° and 60°. **45°** restores the opening view and zoom on the selected level. **Full plan** shows the connected overhead layout.
+- The five photographs have one camera angle each. They blend into the existing 3D interiors as the camera moves, so the other sides have depth and occlusion. The artwork returns when facing its original direction. Ground uses the existing northwest view. Both basements retain their 3D parking layouts.
+- A direct [A3 plan](http://localhost:3000/?level=7&flat=A3&view=plan) opens its furnished sheet. Existing [A3 spatial links](http://localhost:3000/?level=7&flat=A3) still open the individual model with 3D pins.
+- Both parking levels use the same drawing. Try hovering a car, lift, stair flight or the divided ramp. Click a target for the shared parking render. **View parking plan** opens the source sheet. Basement 02 also reveals the lifted first parking deck.
+- Start with [Basement 02](http://localhost:3000/?level=basement-2), [Floor 11](http://localhost:3000/?level=11) or [Flat A3](http://localhost:3000/?level=7&flat=A3) once your local server is running.
+- See the [flat GLB export guide](public/models/flats/README.md), [Step 7 QA](qa/step7/README.md) and [file changes](CHANGELOG.md). Run `npm run test:step7` with an offline build and Chrome available through `BROWSER_PATH`. Use `npm run test:step7 -- --parking` for Ground and parking only. For cold-load metrics, start the production server and set `SHOWCASE_URL` to its root including the trailing slash.
+
+## 45° render assets and checks
+
+The five transparent cutouts in `public/flats/angled/` are ready to use. Desktop loads the 4096 px exports. Screens up to 760 CSS pixels wide use 1440 px copies to reduce decoded memory. The browser switches all four apartments together once decoded. The 3D interiors remain available if a file is unavailable.
+
+To refresh the artwork, put the original four PNGs (named `Flat-A1-45deg-4K.png` through `Flat-A4-45deg-4K.png`) in a folder and run `node scripts/angled-assets.mjs /path/to/folder`. The existing Ground master comes from `incoming/site/`. These masks match the supplied framing. For new camera positions, update the masks, hit boundaries and the photographic zone outlines in `data/angledGround.ts`. Rebuild the online and offline viewers after changing assets.
+
+Run `npm run test:orbit` for the fallback and `LIVE=1 npm run test:orbit` for WebGL. Both use `BROWSER_PATH` and default to the built offline viewer. Set `SHOWCASE_URL` to use a server. The [360° checks](qa/step7-360/README.md) cover full turns, drag, reset and click-through. [Open the screenshot review](qa/step7-360/index.html) for the new selection views. The earlier Step 7 QA records the initial 3D release.
 
 ## Ground cutaway
 
-Select **Ground** in the tower or level list. The ten upper floors and terrace rise and fade to 15% opacity. The furnished stilt plate and all 31 selectable areas follow the camera. Hover over a space for its name and printed area, then select it to open the gallery. The same selection works through **Common areas** or the **Spaces** button on smaller screens. Drag across the plate to orbit. Use **Full plan** for an overhead view. Open **Architect’s drawing** to compare the original stilt sheet. Escape returns one step at a time.
+Select **Ground** in the tower or level list. The eleven upper floors and terrace rise and fade to 15% opacity. The furnished stilt plate and all 31 selectable areas follow the camera. Hover over a space for its name and printed area, then select it to open the gallery. The same selection works through **Common areas** or the **Spaces** button on smaller screens. Drag across the plate to orbit. Use **Full plan** for an overhead view. Open **Architect’s drawing** to compare the original stilt sheet. Escape returns one step at a time.
 
-[Ground overview](qa/ground6/live-ground.jpg) · [Room hover](qa/ground6/live-hover.jpg) · [Drawing notes and limits](ASSUMPTIONS.md) · [Validation](qa/QA.md)
+[Ground overview](qa/step7-360/ground-45.jpg) · [Room hover](qa/step7-360/hover-reception.jpg) · [Drawing notes and limits](ASSUMPTIONS.md) · [Validation](qa/QA.md)
 
 The [stilt sheet](incoming/drawings/common.pdf) and [shared basement sheet](incoming/drawings/basement.pdf) are included. The wall runs, openings, piers and plot corners live in `data/stilt.ts`. The 3D shell and the interactive plan use this same drawing frame. Rebuild the public plan assets with `npm run compose:ground`. For a second copy at full resolution run `npm run compose:ground -- qa/Serilingampally-Ground-4K.png`. The separate 45° views and walkthrough are earlier design studies.
 
@@ -24,7 +43,7 @@ The four cropped textures and the transparent shared passage are included in `pu
 
 ## Explore
 
-- Choose a floor on the tower or in the floor selector. The upper levels rise and fade, revealing a furnished floor with A2 and A3 to the north and A1 and A4 to the south. Hover to raise an apartment. Click anywhere on it, select its badge or press 1–4 to open its original plan and eight room photos.
+- Choose a floor on the tower or in the floor selector. The upper levels rise and fade, revealing a furnished floor with A2 and A3 to the north and A1 and A4 to the south. Hover to raise an apartment. Click anywhere on it, select its badge or press 1–4 to open its furnished plan with eight room markers.
 - **Full plan** looks straight down at the connected floor. Tap the magnifier to enlarge it and scroll to inspect the passage, lifts and stairs. Select any flat here too. Use **3D view** or **Tower view** to return to the floating floor.
 - The Ground full plan also has **All renders**, **45° reference** and the 90-second **Walkthrough**. The gallery includes the original presentation views, added room and courtyard images, site studies and parking.
 - Select either basement to fade out the site and see its parking layout. Open the drawing for the shared sheet or choose **Parking render**. The depths of these two levels are unspecified.
@@ -47,7 +66,7 @@ Phones and tablets default to medium with no screen-space AO. Desktop selection 
 
 During a drag, zoom or camera flight the direct path keeps ACES and canvas antialiasing, skips the offscreen effects and adapts resolution. Mobile movement caps the pixel ratio at 1.0. The full tier returns after motion settles. The tree and palm vertex shaders update when the viewer draws frames. Wind pauses at idle to preserve demand rendering and static shadow maps. The whole scene never runs an idle animation loop.
 
-The shared PMREM is filtered from the bundled RGBE panorama. The opaque window shader uses the existing glazing texture, view-dependent Fresnel reflection and separate lit and unlit banks. No per-window render targets are allocated. The recessed LEDs and occupied night panes use luminance above the bloom threshold. The other surface shaders limit highlights so the sky and sunlit plaster stay out of bloom. Faded storeys do not receive screen-space AO. The model includes two static vehicles and an adjacent concrete block across the east road. The latter cuts away on an orbit directly behind it so the residences remain accessible.
+The shared PMREM is filtered from the bundled RGBE panorama. The opaque window shader uses the existing glazing texture, view-dependent Fresnel reflection and separate lit and unlit banks. No per-window render targets are allocated. The recessed LEDs and occupied night panes use luminance above the bloom threshold. The other surface shaders limit highlights so the sky and sunlit plaster stay out of bloom. Faded storeys do not receive screen-space AO. The model includes two static vehicles. The east road is clear of the former neighbouring block.
 
 ## Check the elevations
 
@@ -55,7 +74,7 @@ Open the day frames in `public/orbit/` for repeatable angles. They are rendered 
 
 | Reference | Frame | What to compare |
 | --- | --- | --- |
-| NORTH | [day-2.webp](public/orbit/day-2.webp) | Count ten balcony rows above Ground. The broad clay fin is on the left wing. The right wing has two round columns behind its rails and two clay fins at the corner. |
+| NORTH | [day-2.webp](public/orbit/day-2.webp) | Count eleven balcony rows above Ground. The broad clay fin is on the left wing. The right wing has two round columns behind its rails and two clay fins at the corner. |
 | WEST SIDE | [day-8.webp](public/orbit/day-8.webp) | Each tower has one stack of rounded terracotta boxes on its west face. Both stacks are south of their wing centres. The four white-framed gallery bays have recessed pale grey blades and alternating planted bands. |
 | NORTH WEST | [day-5.webp](public/orbit/day-5.webp) | Check the staggered screens on both towers, the curved slab returns and the timber soffits visible below them. No piers connect the planter boxes. |
 | NORTH EAST | [day-0.webp](public/orbit/day-0.webp) | The nearer east face has the staggered planting. The rear east face has the repeated boxes and open rails. |
@@ -82,7 +101,7 @@ Each run uses a new browser page with `?quality=low&inspect=1`, the fixed Day li
 
 | Preset | Position | Target | FOV | Principal point | Main alignment checks |
 | --- | --- | --- | --- | --- | --- |
-| NORTH | −0.77, 2.07, 55.15 | −1.12, 2.07, 15.15 | 71.16° | 844, 1014 | Both ten-level stacks, central blade, broad front fin, canopy and lamp arms |
+| NORTH | −0.77, 2.07, 55.15 | −1.12, 2.07, 15.15 | 71.16° | 844, 1014 | Both eleven-level stacks, central blade, broad front fin, canopy and lamp arms |
 | WEST_SIDE | 50.25, 1.03, 0.30 | 10.25, 1.03, 0.50 | 67.61° | 970, 1010 | Box stacks, garden starts, gallery jambs, parapets and side wall |
 | NORTH_EAST | −34.79, 1.57, 51.89 | −5.96, 1.57, 24.16 | 68.42° | 1075, 1066 | Near rounded corner, broad blade, rear planter line, street corner and canopy |
 | NORTH_WEST | 42.43, 1.11, 43.24 | 11.75, 1.11, 17.57 | 69.82° | 986, 962 | Front fins, two west stacks, recessed return and road corner |
@@ -101,13 +120,13 @@ Masks are fixed to the supplied images. Left and right mean image space. The obl
 
 ### Compare with Step 1.2
 
-See [the north elevation](qa/North-comparison.jpg) and the six camera scores [before](qa/before.csv) and [after](qa/after.csv). The historical `Stilt` column in the unchanged tool covers Ground and the canopy. The reference shows the former base design, so geometry changes in this mask are expected.
+See [the Step 7 north comparison](qa/step7/north-comparison.jpg). Earlier reference checks include [the original north elevation](qa/North-comparison.jpg) and the six camera scores [before](qa/before.csv) and [after](qa/after.csv). The historical `Stilt` column in the unchanged tool covers Ground and the canopy. The reference shows the former base design, so geometry changes in this mask are expected.
 
 ## Measurement basis
 
-`full.pdf` labels its typical floor drawing “2nd to 11th floor”. Its area labels agree with `ALLFLOORS.pdf`. The project uses these areas for all ten levels and keeps the existing group numbers 1–10. See the separate Ground and parking notes in [ASSUMPTIONS.md](ASSUMPTIONS.md).
+`full.pdf` labels its typical floor drawing “2nd to 11th floor”. Its area labels agree with `ALLFLOORS.pdf`. The project uses these areas for all eleven levels and keeps the existing group numbers 1–11. See the separate Ground and parking notes in [ASSUMPTIONS.md](ASSUMPTIONS.md).
 
-The 10 ft corridor measures 93.6 drawing units on a 1300-unit-wide page. Applied to the outer slab outlines, that gives a wing width of 15.32 m, a gap of 11.58 m and depths of 17.16 m (NW), 18.43 m (NE) and 16.92 m (both rear wings). The north-east nose projects about 1.27 m beyond the north-west nose. The fitted pitches in NORTH are about 81.8 and 79 px. The west stacks give about 78–79 px. The 3.21 m storey, 6.31 m first-floor datum, 1.405 m roof parapet and 1.83 m fin crown use those proportions. Total height to the white parapet is about 39.82 m. Each pitch is about 8.1% of that height, Ground is 15.8% and the parapet is 3.5%. The floor datum is inside the fascia. Its bottom is 0.45 m below the datum and the deck edge is 0.37 m above it.
+The 10 ft corridor measures 93.6 drawing units on a 1300-unit-wide page. Applied to the outer slab outlines, that gives a wing width of 15.32 m, a gap of 11.58 m and depths of 17.16 m (NW), 18.43 m (NE) and 16.92 m (both rear wings). The north-east nose projects about 1.27 m beyond the north-west nose. The fitted pitches in NORTH are about 81.8 and 79 px. The west stacks give about 78–79 px. The 3.21 m storey, 6.31 m first-floor datum, 1.405 m roof parapet and 1.83 m fin crown use those proportions. The resulting nominal white parapet height is about 43.03 m. The floor datum is inside the fascia. Its bottom is 0.45 m below the datum and the deck edge is 0.37 m above it.
 
 Daylight samples in the source images vary with exposure. Representative median sRGB patches in NORTH are (182, 130, 100) on the broad blade, (213, 214, 209) on the slab and (47, 15, 2) in the shaded timber. WEST_SIDE gives (195, 146, 117) on a planter and (221, 221, 219) on the white slab. Thin rail and louver pixels mix the metal with the shadow behind it. The material multipliers target the requested muted peach near (172, 129, 103) in rendered light. These are shaded output colours.
 
@@ -117,7 +136,7 @@ Daylight samples in the source images vary with exposure. Representative median 
 - The unseen core walls, lift and stair enclosures, landing depth, 0.66 m offset of the north screens, steps, shafts, corridor back walls, lobby hood and internal shading behind the gallery are schematic. Furnished plans and interior photographs are shown in an aligned HTML overlay.
 - The roof build-up, parapet thickness, pool, plant room, planting, deck, loungers and lighting details outside sight lines are approximations. Roof amenities are carried forward from the earlier viewer. The deck and pool sit inside the northern roof outline so they clear the gallery.
 - Edge radii, inset depths, pier sections, guard and louver spacing, joint locations, curtain depth, unseen faces of the gate, cabin internals and barrier mechanisms are inferred from perspective. Colour, reflection, shadows, sky and plant shapes vary with the renderer.
-- The side and rear boundary finishes, road continuation, median ends, kerb heights, lamp spacing, palms, hedges, tree line, skyline, neighbour depth and hidden elevations are estimates. The two vehicles are simplified static models. They use one position each even where the reference scenes show different positions. People and transient traffic are omitted.
+- The side and rear boundary finishes, road continuation, median ends, kerb heights, lamp spacing, palms, hedges, tree line, skyline and hidden elevations are estimates. The two vehicles are simplified static models. They use one position each even where the reference scenes show different positions. People and transient traffic are omitted.
 
 ## Run the project
 
@@ -143,11 +162,11 @@ For Vercel, import this directory as the project root with the Next.js preset. U
 
 1. Hover over a balcony on the north side. Its entire storey and the corresponding floor button should highlight. Drag or pinch across the tower to confirm that navigating the camera never selects a level.
 2. Click floor 7 on the building or press **7** in the glass selector. The camera glides to that storey. Floor 7 stays opaque and floors 1–6 stay at their original heights. Floor 8 lifts 13 m, with another 1.8 m of separation for each successive upper level, including the terrace. All other levels fade to 15%.
-3. Hover a flat or its label. The tooltip gives area, type, facing, sample status and sample price. Click or tap to open the furnished plan and room photos. The current sample schedule is below.
+3. Hover a flat or its label. The tooltip gives area, type, facing, sample status and sample price. Click or tap to open the individual furnished plan and its eight room photos. The current sample schedule is below.
 
 | Floor | Type | A1 · SW | A2 · NW | A3 · NE | A4 · SE |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 1–10 | Typical | 2,788 sft | 2,826 sft | 3,037 sft | 2,790 sft |
+| 1–11 | Typical | 2,788 sft | 2,826 sft | 3,037 sft | 2,790 sft |
 
 4. Press **↑** and **↓** to move between levels, including during a transition. Switching levels in a plan or photo retains the flat. Rotate while the exterior camera approaches to take control. **Ground** lifts all upper floors and shows the common zones. **Terrace** opens the roof camera.
 5. From a level, press **Esc**, click the background or use **×** to restore the previous camera and whole building. **Reset** or **Home** restores the initial view. Check the original balcony materials, terrace height, shadows and day/night appearance.
@@ -215,7 +234,7 @@ Use `facade.NW.W[number - 1]` for a residential level on the north-west wing’s
 
 ## Blender replacement
 
-Export the building as a Y-up, metre-scale GLB with Ground, basements and terrace. Exclude the separate site, entry canopy, roads and lights. Place the centre at the origin with the north facade toward +Z. Parent everything on each floor under one Blender Empty named `Floor_01` through `Floor_10`. Name the other groups `Ground`, `Basement_01`, `Basement_02` and `Terrace`. Preserve these names and the same wing dimensions, level heights and axes in the export. Matching groups are raycast directly. Adjust `data/project.ts` if the volume envelopes or floor heights change. Put the GLB in `public/models/`, set the variable below in `.env.local` or Vercel, and restart or rebuild.
+Export the building as a Y-up, metre-scale GLB with Ground, basements and terrace. Exclude the separate site, entry canopy, roads and lights. Place the centre at the origin with the north facade toward +Z. Parent everything on each floor under one Blender Empty named `Floor_01` through `Floor_11`. Name the other groups `Ground`, `Basement_01`, `Basement_02` and `Terrace`. Preserve these names and the same wing dimensions, level heights and axes in the export. Matching groups are raycast directly. Adjust `data/project.ts` if the volume envelopes or floor heights change. Put the GLB in `public/models/`, set the variable below in `.env.local` or Vercel, and restart or rebuild.
 
 ```dotenv
 NEXT_PUBLIC_MODEL_URL=/models/residences.glb
@@ -240,7 +259,7 @@ BROWSER_PATH="/path/to/chrome" BASELINE_PREVIEW="/path/to/Serilingampally-Step1.
 
 The default benchmark is 120 measured frames at 1280 × 800 with device scale factor 1. Set `BENCH_WIDTH`, `BENCH_FRAMES` or `QUALITY` to change the test. Without a baseline it reports the current version alone. A SwiftShader run is a software comparison and cannot establish laptop GPU throughput.
 
-The self-contained HTML build bundles the same procedural React viewer with inline assets. Download or open it directly in a browser with JavaScript enabled. It always uses the procedural version. With WebGL 2 disabled the default model uses 24 pre-rendered azimuths for each lighting setting, with horizontal drag, pinch, wheel, zoom, compass and reset. Ground and parking use the supplied drawings. Residential floor selection in this mode uses simplified projected geometry with the same storey bounds, type schedule, picking, tooltips and statuses. Free vertical orbit, full facade detail during selection and live scene diagnostics require WebGL 2. The cache is bypassed when using a custom model.
+The self-contained HTML build bundles the same procedural React viewer with inline assets. Download or open it directly in a browser with JavaScript enabled. It uses the project tower with any indexed flat models embedded in the page. With WebGL 2 disabled the default model uses 24 pre-rendered azimuths for each lighting setting, with horizontal drag, pinch, wheel, zoom, compass and reset. The no-WebGL fallback rasterises the same cutaway primitives with a software depth buffer and simplified lighting. It supports Ground, parking and apartment picking. Free vertical orbit, full facade detail during selection and live scene diagnostics require WebGL 2. The cache is bypassed when using a custom model.
 
 The material maps and Radiance HDR sky are generated locally by `npm run materials`. They are already included. Regenerate both sets of orbit frames after changing the floor count, elevation, camera or materials. The render script uses the high tier and the same post-processing pipeline as the viewer. It verifies the preview’s floor count before writing any frames. The last command embeds the refreshed images in the standalone file.
 

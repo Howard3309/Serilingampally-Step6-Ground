@@ -5,11 +5,13 @@ import { overview, reduceRoute, routeLevel, type Route, type Event } from "./nav
 import { preload } from "./images";
 
 export { levelList, levelLabel, type Level } from "@/data/levels";
-type Action = "closer" | "farther" | "reset" | "left" | "right" | "up" | "down" | "north";
+type Action = "closer" | "farther" | "reset" | "left" | "right" | "up" | "down" | "north" | "render";
 export type ViewState = {
   route: Route;
   dispatch: (event: Event) => void;
   restore: (route: Route) => void;
+  artRevision: number;
+  artLoaded: () => void;
   modelView: boolean;
   setModelView: (active: boolean) => void;
   night: boolean;
@@ -17,6 +19,8 @@ export type ViewState = {
   action: { type: Action } | null;
   request: (type: Action) => void;
   selectedFloor: Level | null;
+  hoveredSpace: string | null;
+  hoverSpace: (id: string | null) => void;
   hoveredFloor: Level | null;
   hoveredFlat: FlatId | null;
   selectedFlat: FlatId | null;
@@ -27,6 +31,11 @@ export type ViewState = {
   stepFloor: (delta: 1 | -1) => void;
   clearSelection: () => void;
 };
+// Opening a furnished plan is one navigation step. Keep explicit model links
+// (and callers of selectFlat) available for the spatial pin view.
+export function openFurnishedFlat(id: FlatId) {
+  useViewer.getState().dispatch({ type: "plan", id });
+}
 export const currentLevel = (s: ViewState) => routeLevel(s.route);
 export const showingPlans = (s: ViewState) =>
   !s.modelView && (typeof s.selectedFloor === "number" || s.selectedFloor === "ground");
@@ -34,6 +43,12 @@ const empty = { selectedFloor: null, selectedFlat: null, hoveredFloor: null, hov
 export const useViewer = create<ViewState>((set, get) => ({
   ...empty,
   route: overview,
+  hoveredSpace: null,
+  hoverSpace: (hoveredSpace) => {
+    if (get().hoveredSpace !== hoveredSpace) set({ hoveredSpace });
+  },
+  artRevision: 0,
+  artLoaded: () => set((s) => ({ artRevision: s.artRevision + 1 })),
   modelView: false,
   setModelView: (modelView) => set({ modelView, hoveredFlat: null }),
   restore: (route) => {
@@ -42,6 +57,7 @@ export const useViewer = create<ViewState>((set, get) => ({
     if (selectedFlat) preload(selectedFlat);
     set({
       route,
+      hoveredSpace: null,
       modelView:
         selectedFloor !== null && selectedFloor === get().selectedFloor
           ? get().modelView
@@ -82,7 +98,10 @@ export const useViewer = create<ViewState>((set, get) => ({
     get().dispatch(flat ? { type: "flat", id: flat } : { type: "back" });
   },
   selectFloor: (level) => {
-    if (level === get().selectedFloor) get().setModelView(typeof level === "number" || level === "ground");
+    if (level === get().selectedFloor) {
+      get().setModelView(typeof level === "number" || level === "ground");
+      if (level !== "terrace") get().request("render");
+    }
     get().dispatch({ type: "level", level });
   },
   stepFloor: (delta) => {

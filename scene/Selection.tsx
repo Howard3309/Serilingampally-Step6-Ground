@@ -1,3 +1,4 @@
+import { createDollhouse, isCut } from "./dollhouse";
 import { section } from "./cutaway";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useMemo } from "react";
@@ -7,7 +8,7 @@ import { isBasement } from "@/data/levels";
 import { reduced } from "@/lib/motion";
 import { currentLevel, useViewer } from "@/lib/viewer";
 import { attachPicking } from "./picking";
-import { createVolumes, positionLabels } from "./volumes";
+import { createVolumes } from "./volumes";
 
 export function Selection({ root, imported = false }: { root: T.Object3D; imported?: boolean }) {
   const { gl, camera, invalidate } = useThree();
@@ -29,7 +30,9 @@ export function Selection({ root, imported = false }: { root: T.Object3D; import
       overlays.add(volumes.group);
       return [{ motion, number: motion.level, volumes, fade: new Spring(0) }];
     });
-    return { section: section(root), motions, layers, overlays, first: true, animating: false };
+    const model = createDollhouse(invalidate, root);
+    overlays.add(model.group);
+    return { model, section: section(root), motions, layers, overlays, first: true, animating: false };
   }, [root]);
   useLayoutEffect(() => {
     const detach = attachPicking(
@@ -43,9 +46,11 @@ export function Selection({ root, imported = false }: { root: T.Object3D; import
       if (next.selectedFloor !== prev.selectedFloor || next.hoveredFloor !== prev.hoveredFloor)
         system.first = !system.animating;
       if (
+        next.artRevision !== prev.artRevision ||
         next.selectedFloor !== prev.selectedFloor ||
         next.hoveredFloor !== prev.hoveredFloor ||
         next.hoveredFlat !== prev.hoveredFlat ||
+        next.hoveredSpace !== prev.hoveredSpace ||
         next.selectedFlat !== prev.selectedFlat ||
         next.modelView !== prev.modelView ||
         next.route !== prev.route
@@ -56,6 +61,7 @@ export function Selection({ root, imported = false }: { root: T.Object3D; import
     return () => {
       unsubscribe();
       detach();
+      system.model.dispose();
       system.layers.forEach((layer) => layer.volumes.dispose());
     };
   }, [system, camera, gl, imported, invalidate]);
@@ -75,8 +81,9 @@ export function Selection({ root, imported = false }: { root: T.Object3D; import
     for (const m of system.motions) {
       const old = m.group.position.y;
       const changing = m.update(selected, state.hoveredFloor, dt);
-      if (isBasement(m.level)) m.group.visible = m.level === selected;
-      else m.group.visible = m.alpha.value > 0;
+      const active = m.level === selected && isCut(selected);
+      // Keep original floor packets intact. The section replaces their closed envelope.
+      m.group.visible = !active && !isBasement(m.level);
       more = more || changing;
       moved = moved || old !== m.group.position.y;
     }
@@ -87,12 +94,12 @@ export function Selection({ root, imported = false }: { root: T.Object3D; import
       const base = levelBase(number) + motion.lift.value;
       volumes.group.position.y = base;
       volumes.show(number, fade.value);
-      if (current) {
-        camera.updateMatrixWorld();
-        positionLabels(camera, size.width, size.height, base, fade.value);
-      }
+
       more = more || fading;
     }
+    camera.updateMatrixWorld();
+    const base = system.motions.find((m) => m.level === selected)?.group.position.y;
+    more = system.model.update(camera, size.width, size.height, dt, base) || more;
     const unsettled = more;
     if (moved || (system.animating && !unsettled)) gl.shadowMap.needsUpdate = true;
     system.animating = unsettled;

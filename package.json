@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/flat-assets.mjs",
+    "prebuild": "node scripts/flat-assets.mjs",
+    "prepreview:offline": "node scripts/flat-assets.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -20,6 +23,8 @@
     "test:metrics": "node tests/metrics.mjs",
     "qa:north": "node tests/elevations.mjs",
     "test:plans": "node tests/floor-boards.mjs",
+    "test:step7": "node tests/step7.mjs",
+    "test:orbit": "node tests/orbit-360.mjs",
     "test:ground": "node tests/ground6.mjs",
     "compose:ground": "node --import tsx scripts/ground-sheet.mjs",
     "compose:floor": "node scripts/compose-floor.mjs"

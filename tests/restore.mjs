@@ -17,7 +17,7 @@ try {
     pathToFileURL(resolve("preview/Serilingampally.html")).href + "?quality=low&inspect=1&stats=1",
   );
   await page.waitForFunction(() => document.querySelector("main[data-ready=true]") && window.tower?.scene);
-  for (let n = 0; n < baseline.length; n++) {
+  for (let n = 0; n <= baseline.length; n++) {
     await page.evaluate((n) => window.tower.store.getState().selectFloor(n || "ground"), n);
     await page.waitForFunction(
       (n) =>
@@ -52,9 +52,16 @@ try {
         ]),
     );
     assert.deepEqual(
-      result,
-      baseline[n].restored.map(([y, lift, alpha, ...opacity]) => [y, ...opacity]),
+      result.slice(0, 11),
+      baseline[n % baseline.length].restored
+        .slice(0, 11)
+        .map(([y, lift, alpha, ...opacity]) => [y, ...opacity]),
     );
+    assert.equal(result.length, 13);
+    for (const i of [11, 12]) {
+      assert.ok(Math.abs(result[i][0] - (i === 11 ? 38.41 : 41.62)) < 1e-6);
+      assert.deepEqual(result[i].slice(1), [1]);
+    }
     report.push({ level: n || "ground", groupsChecked: result.length, matched: true });
     console.log("Level", n || "ground", "restored Step 1.2 positions and opacities after Esc");
   }
@@ -62,6 +69,7 @@ try {
     const s = window.tower.store.getState();
     s.selectFloor(1);
     s.selectFlat("A2");
+    s.dispatch({ type: "unfold" });
   });
   await page.waitForFunction(
     () =>
@@ -73,7 +81,7 @@ try {
   assert.deepEqual(errors, []);
   console.log("Offline plan and photo decoded");
   mkdirSync("qa", { recursive: true });
-  writeFileSync("qa/restore.json", JSON.stringify(report, null, 2) + "\n");
+  writeFileSync("qa/step7/restore.json", JSON.stringify(report, null, 2) + "\n");
 } finally {
   await browser.close();
 }

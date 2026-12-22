@@ -1,5 +1,20 @@
 # Assumptions and open questions
 
+## Step 7 · 45° render views and orbit
+
+- Each supplied image covers a single angle. Cropping removes the neutral surround. The original room contents remain within each cutout, with uniform scaling to the corresponding Step 7 plate. The shared central passage, lifts and stairs continue to use the project model.
+- The capture direction is held at full opacity within 0.4° and blends to 3D over the next few degrees. Beyond 7° the original 3D geometry supplies the unseen sides. Small differences in furniture detail, lighting and perspective are visible between the rendered images and the interactive model.
+- Ground uses the supplied northwest design view. The clickable regions are traced on this specific image. They are approximate along occluded edges. The stilt drawing and existing measured space targets remain authoritative in the model and the full plan. No drawing coordinates, areas or gallery content changed.
+- The four external PNG masters stay in the previous render package. The project includes the browser-ready 4K and mobile derivatives and the existing Ground master. The new files have separate names so the original Step 7 package remains available.
+
+## Step 7 decisions and open questions
+
+- The instruction to repeat the typical plan for 1–11 takes precedence over the printed “2nd to 11th” range. Floor 1 uses the same four areas. Prices and availability remain mock data. The terrace datum is 41.62 m. The old tenth-floor slice stays intact, with the final planted screen and crown at the new top. The north reference predates this storey change and includes the removed neighbour.
+- All four flats use procedural geometry because no apartment GLBs were included. The existing PDF register gives the outer plates and common core. Interior partitions and openings are local traces from the typical drawing. The supplied furnished views guide fixtures and props. Section heights, colours, props, cut glazing, contact shading, planting and door gaps are visual approximations. This is a presentation model. Use the issued drawings for dimensions.
+- Ground keeps the Step 6 zone traces and furniture arrangement. The shared driveway remains continuous and each of its four polygons lifts as an illuminated edge. Only existing photographs are shown. Parking targets open the same shared parking image. Car colours, placement within each symbol and displayed bay numbers are visual aids.
+- Both parking sheets describe the same layout. The sheet lists 38 spaces, with 37 readable parking symbols. Each level therefore shows the same 37 cars. There is no verified second allocation, basement section or ramp gradient. Separate cut planes use the same reference datum. Rise and separation in the exploded view are animations. The shallow ramp relief indicates direction only.
+- If available, please supply the marked location of the remaining bay and a basement section with levels and gradients. A distinct second-deck drawing would take precedence over the shared sheet. The future Blender export still needs a visual check against the plan.
+
 ## Ground and site in Step 6
 
 The stilt drawing governs the new layout. The plan shown in the viewer combines the traced walls, glass, piers, site and hall layout with finishes and furniture imagery from the previous overhead render. This is a projective cutaway over the 3D shell. Minor furniture, door leaf and finish details are illustrative. The drawing is marked N.T.S. Use the architect’s issued dimensions for construction checks.
@@ -15,9 +30,9 @@ The stilt drawing governs the new layout. The plan shown in the viewer combines 
 
 ## Typical-floor presentation in Step 5
 
-- The supplied drawing is titled TYPICAL FLOOR PLAN (2ND TO 11TH FLOOR). The ten selectable residential floors retain their existing 1–10 numbering and use the same typical footprint.
+- The supplied drawing is titled TYPICAL FLOOR PLAN (2ND TO 11TH FLOOR). Step 7 applies the same footprint to all eleven selected levels.
 - The drawing shows one passenger lift opening west and one service lift opening north. The generic project record counts two passenger lifts. The furnished floor follows the two labelled shafts visible on this sheet. The east stair lands to the east and the south stair lands to the south. The main corridor measures 10 feet clear. The spaces beside the central bridge stay open.
-- The viewer projects furnished images onto the selected level. The four apartment footprints track the drawing. Existing interior renders retain their original furniture, room labels and small differences in door, wall and window position. Use the drawing for construction measurements.
+- The Step 5 artwork remains in Full plan mode. The selected floor now uses solid geometry. The four apartment footprints track the drawing. Existing interior renders retain their original furniture, room labels and small differences in door, wall and window position. Use the drawing for construction measurements.
 - Stone tiles, brass edges, shadows, handrails and lift finishes are presentation choices. The baseline tower geometry and original apartment galleries remain unchanged.
 
 ## Drawing register
@@ -26,7 +41,7 @@ The source PDFs are in `incoming/drawings`. Only processed images from `public` 
 
 | Source | Decision |
 | --- | --- |
-| `full.pdf`, typical floor plan | The title says 2nd to 11th floor. The ten existing groups stay Floor_01 through Floor_10. Display labels, inventory, the floor selector and URLs use 1–10. |
+| `full.pdf`, typical floor plan | The title says 2nd to 11th floor. Step 7 uses Floor_01 through Floor_11 as instructed. |
 | `ALLFLOORS.pdf`, area drawing | All four printed figures agree with full.pdf and the brief. No differences. |
 | `common.pdf`, 18.08.2026 | The sheet is titled Stilt Floor Plan. The viewer calls this single level Ground. The printed ±0 and +1 ft marks are retained in the drawing. |
 | SGA design presentation, 15.12.2026, 12 pages | Pages 3–5 show Reception, 6 shows Waiting Area and 7–11 show Banquet Hall. These are the nine embedded renders. The other pages have no further named room renders. |
@@ -34,7 +49,7 @@ The source PDFs are in `incoming/drawings`. Only processed images from `public` 
 
 ## Residential areas
 
-| Flat | Wing | full.pdf, sft | ALLFLOORS.pdf, sft | Applied on floors 1–10, sft |
+| Flat | Wing | full.pdf, sft | ALLFLOORS.pdf, sft | Applied on floors 1–11, sft |
 | --- | --- | ---: | ---: | ---: |
 | A1 | SW | 2,788 | 2,788 | 2,788 |
 | A2 | NW | 2,826 | 2,826 | 2,826 |
@@ -68,11 +83,11 @@ The two green tot-lots are the open courts. Ground adds no roof above them. The 
 
 ## Vertical and drawing limits
 
-- The Ground group starts at ±0. The first floor stays at 6.31 m. The existing slab underside is at 5.86 m. The common finish uses the drawn +1 ft mark, with the original at-grade site outside. Upper storeys keep their 3.21 m pitch. The terrace datum remains 38.41 m.
+- The Ground group starts at ±0. The first floor stays at 6.31 m. The existing slab underside is at 5.86 m. The common finish uses the drawn +1 ft mark, with the original at-grade site outside. Upper storeys keep their 3.21 m pitch. The raised terrace datum is 41.62 m.
 - These approval drawings say N.T.S. The viewer uses approximate plan traces registered by the printed 8 m drive and the basement 18 ft [5.49 m] reference. Numerical areas come only from the labels. Use issued dimensional drawings for construction.
 - Wall and glazing spans extend to the existing slab underside. Sill, door-head and structural section details are unavailable. Openings are represented by gaps or glazing. Selecting Ground lowers the wall layer for visibility. The ramp, stairs, lifts and stage use plan markings where heights or gradients were absent.
 - The basement sheet prints **38** car spaces once. I can identify **37** triangular bay markings. The unlabeled rectangle beside the stair has no parking symbol. The viewer reports 38 as printed and traces the 37 identifiable bays. Confirm the remaining bay and whether 38 applies to one level or both. No total was multiplied and no area was inferred.
-- Both basement groups show the shared outline, columns, parking, ramp, stairs and lift cores as separate horizontal slices at the cut plane. No reliable basement depth, ramp slope or second layout was supplied. True vertically separated volumes would need a section or level datums. No vehicles or furniture were added below grade.
+- Both basement groups show the shared outline, columns, parking, ramp, stairs and lift cores as separate horizontal slices at the cut plane. No reliable basement depth, ramp slope or second layout was supplied. True vertically separated volumes would need a section or level datums. The current viewer adds a car at each clear symbol.
 - The existing gate, canopy, booth, barriers, cars and landscape are presentation elements. Their placement was adjusted to follow the angled site. The canopy width, gate design and street context are indicative.
 
 ## Images, order and open items

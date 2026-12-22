@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
+import { roof } from "../data/project.ts";
 import { referenceViews } from "../scene/viewpoints.ts";
 
 const labels = ["Left", "Right", "Core", "Stilt", "Site"];
@@ -248,7 +249,11 @@ const table = [],
 try {
   const page = reuse ? null : await openPage();
   for (const key of keys) {
-    const view = referenceViews[key];
+    const source = referenceViews[key];
+    const view = source && {
+      ...source,
+      fov: (2 * Math.atan((Math.tan((source.fov * Math.PI) / 360) * roof) / 38.41) * 180) / Math.PI,
+    };
     if (!view) throw new Error("Unknown preset " + key);
     const calls = page
       ? await capture(page, key, view)

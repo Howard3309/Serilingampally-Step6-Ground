@@ -1,5 +1,5 @@
 /** Architectural units are metres, Y up, +Z north, +X west. */
-export const FLOOR_COUNT = 10;
+export const FLOOR_COUNT = 11;
 export const MODEL_URL: string | null = process.env.NEXT_PUBLIC_MODEL_URL || null;
 export const project = {
   name: "Proposed apartment",

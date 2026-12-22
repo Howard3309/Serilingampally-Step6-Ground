@@ -16,7 +16,7 @@ const text = (s, x, y, size, style = "") =>
 let type =
   text("Serilingampally   /   North elevation", 32, 70, 48, 'font-family="DejaVu Serif"') +
   text(
-    "FLOORS  01 – 10      /      TERRACE  +38.41 m",
+    "FLOORS  01 – 11      /      TERRACE  +41.62 m",
     width - 32,
     64,
     23,

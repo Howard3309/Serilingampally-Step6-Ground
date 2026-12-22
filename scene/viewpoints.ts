@@ -2,8 +2,13 @@ import { roof, storey, stilt } from "@/data/project";
 import { levelBase } from "@/architecture/selection";
 import type { Level } from "@/lib/viewer";
 
-export type Pose = { a: number; p: number; r: number; y: number };
-export const initial: Pose = { a: -Math.PI / 6, p: Math.PI / 2 + 0.094, r: 132, y: roof * 0.526 };
+export type Pose = { a: number; p: number; r: number; y: number; x?: number; z?: number };
+export const initial: Pose = {
+  a: -Math.PI / 6,
+  p: Math.PI / 2 + 0.094,
+  r: (132 * roof) / 38.41,
+  y: roof * 0.526,
+};
 export const orbitFrames = 24;
 export const orbitStep = (2 * Math.PI) / orbitFrames;
 export const northFrame = Math.round(-initial.a / orbitStep);
@@ -15,13 +20,29 @@ export function focusPose(level: Level, aspect: number, angle: number): Pose {
   return { a: angle, p: 0.88, r: 105 + 33 * narrow, y: levelBase(level) - storey * 0.27 };
 }
 
-// Read the residential cut from the south so PDF north lands at the top.
-// The shallow turn reveals the slab edges without hiding the far apartments.
+// The stilt photograph was shot from the north-west. All other selections
+// look north from the south edge as in the individual apartment renders.
+export const openingAngle = (level: Level | null) => (level === "ground" ? Math.PI / 4 : -Math.PI);
 export function selectionPose(level: Level, aspect: number, angle: number): Pose {
-  if (level === "ground") return { a: -Math.PI + 0.11, p: 0.69, r: aspect < 0.84 ? 119 : 107, y: 0.6 };
-  if (typeof level !== "number") return focusPose(level, aspect, angle);
-  const tight = Math.max(0, Math.min(1, (1.18 - aspect) / 0.35));
-  return { a: -Math.PI + 0.14, p: 0.775, r: 101 + 11 * tight, y: levelBase(level) + 0.5 };
+  if (level === "terrace") return focusPose(level, aspect, angle);
+  const wide = aspect >= 0.84;
+  return {
+    a: openingAngle(level),
+    p: Math.PI / 4,
+    r:
+      typeof level === "number"
+        ? wide
+          ? 92
+          : 91
+        : level === "ground"
+          ? wide
+            ? 129
+            : 143
+          : wide
+            ? 103
+            : 107,
+    y: levelBase(level) + 0.65,
+  };
 }
 
 // Survey cameras use a level optical axis and an off-centre sensor to

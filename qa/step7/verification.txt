@@ -1,0 +1,247 @@
+$ npm run typecheck
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 typecheck
+> tsc --noEmit
+
+
+$ npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ Area schedules match both plans (1.890585ms)
+✔ CAD parameters set the road setbacks and corridor width (0.165426ms)
+✔ Every storey is independently addressable with instanced components (0.85514ms)
+✔ All shared geometry is finite, with valid indices and bounds (8.472786ms)
+✔ Site, lighting states and local maps are present (0.502427ms)
+✔ Each floor isolates its materials while sharing geometry, textures and shader hooks (0.675759ms)
+✔ Level 7 remains opaque, lower floors stay down, upper floors lift, and every material restores (22.314207ms)
+✔ A moving level can reverse, follow night changes, and settle at its original transform (21.730731ms)
+✔ Four wing quadrants and sample inventory match the selected floor's area schedule (2.324285ms)
+✔ Viewer navigation, hover, reset and dismissal never retain another floor’s flat (1.071606ms)
+✔ The documented top level, gateway alignment and fallback views agree with the model (5.222301ms)
+✔ No East neighbour remains in the site geometry (0.112782ms)
+✔ All six comparison cameras are level and paired with the supplied WebP images (3.108448ms)
+✔ Every supplied common view is reachable and has all its responsive assets (4.46157ms)
+✔ The furnished plan registration keeps the zones within the image and tracks the two courts (2.445295ms)
+✔ Gallery deep links keep the level and step back once (8.562315ms)
+✔ Ground and residential levels open the furnished cutaway on first click and on reselect (8.807081ms)
+✔ The west elevations translate one wing pitch, including every box and screen (4.197889ms)
+✔ Every face has a full schedule and the built walls and glazing clear the rail (38.448899ms)
+✔ Long plants cross slab lines without restarting their texture or sharing floor owners (1.785473ms)
+✔ Gallery cells and stairs stack from the stilt to the camera's terrace target (28.802137ms)
+✔ The CAD corridor establishes each plan extent and the offset north slabs (0.501456ms)
+✔ North fins frame the two different opening patterns (0.566649ms)
+✔ Rendered north blades and west planter axes stay on their traced columns (5.526264ms)
+✔ ingest tolerates missing and empty folders, chooses a named plan, and preserves manual positions (11345.658601ms)
+✔ Quality overrides are explicit, mobile defaults to medium without AO (2.54198ms)
+✔ Normal data is linear, colour is sRGB, panes stay opaque and share the glazing texture (8.921847ms)
+✔ Fading retains each floor's shader hooks and follows the night reflection strength (548.099079ms)
+✔ Active resolution responds to slow frames and stays bounded on recovery (0.357166ms)
+✔ residential schedules, the same four plates and media, original sample values (2.396079ms)
+✔ all imagery has local derivatives, valid coordinates and globally unique photo IDs (3.12862ms)
+✔ transitions reject jumps, missing plans and invalid indices (0.967799ms)
+✔ one-based shot links round trip on every level, preserving flags and fragment (5.47855ms)
+✔ Ground has a single common footprint and no flats (1.210345ms)
+✔ gateway, cars, planting and boundary structures clear the extended envelope (82.593087ms)
+✔ settled lift, opacity and material restoration match the unmodified Step 1.2 capture (410.069162ms)
+✔ critically damped plan flight is monotonic with fixed endpoints (0.416572ms)
+✔ Ground and parking routes reject flats and preserve the logical back stack (5.933629ms)
+✔ Eleven identical schedules with mock prices and an unchanged stilt (10.410475ms)
+✔ Cutaway poses keep north up, at 45 degrees including both parking selections (0.740042ms)
+✔ Procedural fallback includes solid objects and eight room anchors inside each flat (55.766603ms)
+✔ GLB has priority and uses the matching world centre without changing scale (14.185453ms)
+✔ Both basements expose the recorded bays, stair and lift pairs and ramp (182.843525ms)
+✔ Ground hit regions stay on site and never intercept an adjacent room (205.068548ms)
+✔ Stilt entrance, rear door, tables, drive widths and gate agree with the trace (1.129654ms)
+✔ Independently registered lift and stair centres and ramp axis match the basement sheet (0.36426ms)
+✔ Selecting Ground lifts every residential level and the roof while the cutaway stays solid (1.212813ms)
+✔ Step 7 • eleven residential levels and raised terrace (50.683155ms)
+✔ Ground and basement drawing snapshots (1.80281ms)
+✔ Every Step 6 residential mesh, instance transform, UV and tint is unchanged (7.239023ms)
+✔ Each supplied furnished image registers with its own tower footprint and opens eight views (2.00238ms)
+✔ Both landings and lift openings connect to the passage on the drawing side (0.392301ms)
+✔ All four spatial centres land on the correct volume at every residential level (114.469303ms)
+✔ A flat returns to the selected view. New floor clicks restore the floating cutaway (13.061784ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13223.786549
+
+$ npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 prebuild
+> node scripts/flat-assets.mjs
+
+
+> serilingampally-tower@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.31
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 7.2s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.28 kB         104 kB
+├ ○ /_not-found                            994 B         104 kB
+└ ƒ /api/hotspots                          123 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/0cb801c2-fa1369142e8145f0.js  54.2 kB
+  ├ chunks/251-62927d6777d7e64a.js       46.4 kB
+  └ other shared chunks (total)          2.18 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+$ npm run preview:offline
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 prepreview:offline
+> node scripts/flat-assets.mjs
+
+
+> serilingampally-tower@1.0.0 preview:offline
+> node scripts/standalone.mjs
+
+
+$ node tests/step7.mjs
+floor-11-45 243 Floor 11, select a flat [ 0.2775971467757188, 5.03016777954417 ]
+floor-11-orbit 243 Floor 11, select a flat [ 0.536968323186997, 5.052348935644813 ]
+floor-7-45 234 Floor 7, select a flat [ 0.277597146775701, 5.030167779544303 ]
+floor-7-orbit 234 Floor 7, select a flat [ 0.5369683231869615, 5.052348935644857 ]
+flat-A1-45 211 Floor 7, Flat A1 [ -0.023668494915536353, 1.8418747797132928 ]
+flat-A1-orbit 212 Floor 7, Flat A1 [ 0.046940542049433986, 1.842321884556175 ]
+flat-A2-45 215 Floor 7, Flat A2 [ -0.6283638857499341, 11.977603652536173 ]
+flat-A2-orbit 213 Floor 7, Flat A2 [ -0.10975271980461665, 11.960794487879788 ]
+flat-A3-45 214 Floor 7, Flat A3 [ -0.5555068778628769, 11.289448931174451 ]
+flat-A3-orbit 217 Floor 7, Flat A3 [ -0.06106923553488297, 11.275131570905073 ]
+flat-A4-45 211 Floor 7, Flat A4 [ -0.17470538988831663, 1.8421325410691303 ]
+flat-A4-orbit 211 Floor 7, Flat A4 [ -0.09645059453243121, 1.8365899526123108 ]
+floor-1-45 183 Floor 1, select a flat [ 0.2775971467757188, 5.030167779544348 ]
+floor-1-orbit 183 Floor 1, select a flat [ 0.5369683231869615, 5.052348935644768 ]
+ground-45 165 Ground, select a zone null
+ground-orbit 164 Ground, select a zone null
+basement-45 125 Basement 01, parking null
+basement-orbit 124 Basement 01, parking null
+basement-2-45 121 Basement 02, parking null
+basement-2-orbit 121 Basement 02, parking null
+PASS cutaway camera, hover, room photos, parking and navigation
+
+$ node tests/step7.mjs --parking
+ground-45 165 Ground, select a zone null
+ground-orbit 164 Ground, select a zone null
+basement-45 125 Basement 01, parking null
+basement-orbit 124 Basement 01, parking null
+basement-2-45 121 Basement 02, parking null
+basement-2-orbit 121 Basement 02, parking null
+PASS Ground, both parking decks and gallery return
+
+$ node tests/floor-boards.mjs
+PASS four spatial hit targets into their plans, render and back
+PASS all eleven floors show four plans
+PASS room and related views
+PASS gallery, navigation and walkthrough playback
+PASS viewport 390 844
+PASS viewport 460 360
+PASS viewport 320 568
+PASS viewport 768 1024
+PASS viewport 900 630
+
+$ node tests/floor-motion.mjs
+PASS elapsed-time animation reached full opacity with 9 sampled frames
+PASS real hover, click, return, interrupted level switch, full plan and tower reset
+
+$ node tests/ground6.mjs
+PASS Ground, hover, reception and photo back
+PASS all 31 spaces
+PASS Drag over room rotates the model
+PASS overhead switch, kitchen, both courtyards, phone and banquet []
+
+$ npm run test:metrics
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 test:metrics
+> node tests/metrics.mjs
+
+overview {
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  lcp: { ms: 692, element: 'H1', asset: 'Serilingampally' },
+  readyMs: 22974,
+  jsEncodedBytes: 619473,
+  jsDecodedBytes: 1987194,
+  jsFiles: 12,
+  lastRenderedFrameCalls: 239,
+  frame: 23,
+  model: [
+    'Basement_02', 'Basement_01',
+    'Ground',      'Floor_01',
+    'Floor_02',    'Floor_03',
+    'Floor_04',    'Floor_05',
+    'Floor_06',    'Floor_07',
+    'Floor_08',    'Floor_09',
+    'Floor_10',    'Floor_11',
+    'Terrace'
+  ]
+} 0
+floor11 {
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  lcp: { ms: 1900, element: 'H1', asset: 'Serilingampally' },
+  readyMs: 30735,
+  jsEncodedBytes: 619473,
+  jsDecodedBytes: 1987194,
+  jsFiles: 12,
+  lastRenderedFrameCalls: 243,
+  frame: 29,
+  model: [
+    'Basement_02', 'Basement_01',
+    'Ground',      'Floor_01',
+    'Floor_02',    'Floor_03',
+    'Floor_04',    'Floor_05',
+    'Floor_06',    'Floor_07',
+    'Floor_08',    'Floor_09',
+    'Floor_10',    'Floor_11',
+    'Terrace'
+  ]
+} 0
+plan {
+  renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+  lcp: { ms: 1624, element: 'IMG', asset: 'plan-ff7293a2350214-1280.avif' },
+  readyMs: 2669,
+  jsEncodedBytes: 619473,
+  jsDecodedBytes: 1987194,
+  jsFiles: 12,
+  lastRenderedFrameCalls: 1,
+  frame: 20,
+  model: [
+    'Basement_02', 'Basement_01',
+    'Ground',      'Floor_01',
+    'Floor_02',    'Floor_03',
+    'Floor_04',    'Floor_05',
+    'Floor_06',    'Floor_07',
+    'Floor_08',    'Floor_09',
+    'Floor_10',    'Floor_11',
+    'Terrace'
+  ]
+} 0
+

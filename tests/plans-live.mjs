@@ -39,19 +39,15 @@ try {
   await esc();
   console.log("PASS WebGL enabled, furnished ground, zoom, kitchen, courtyard and CAD return");
   await click('.level-rail [aria-label="Floor 7"]');
-  await wait("#floor-projection");
-  await page.waitForFunction(
-    () =>
-      document.querySelector("#floor-projection")?.style.opacity === "1" &&
-      Array.from(document.querySelectorAll("#floor-projection img")).every((i) => i.naturalWidth > 0),
-  );
+  await wait("#anchor-A1");
+  await page.waitForFunction(() => document.querySelector("#angle-A1")?.style.opacity === "1");
   await page.mouse.move(1, 1);
   await page.waitForFunction(() => {
     const levels = window.tower.scene
       .getObjectByName("Residences")
       .children.filter((n) => n.userData.kind === "floor");
     return (
-      levels.length === 10 &&
+      levels.length === 11 &&
       levels.every((g) => {
         const n = g.userData.number,
           gap = n > 7 ? 13 + (n - 8) * 1.8 : 0;
@@ -64,17 +60,16 @@ try {
   });
   await page.screenshot({ path: "qa/residential-live.jpg", quality: 94 });
   console.log("PASS live furnished floor 7, real lift offsets and opacity on all levels");
-  const box = await page.locator("#floor-projection [data-flat=A3] img").boundingBox();
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await click("#anchor-A3 button");
   await wait("#plan-A3 img[data-loaded=true]");
   await click("#plan-A3 .plan-pin:nth-of-type(1)");
   await wait(".photo-surface img[data-loaded=true]");
   await esc();
   await wait("#plan-A3");
   await esc();
-  await wait(".flat-mini");
+  await wait("#anchor-A1");
   await click('.level-rail [aria-label="Floor 5"]');
-  assert.equal(await page.locator(".flat-mini").count(), 4);
+  assert.equal(await page.locator(".marker-anchor").count(), 4);
   console.log("PASS WebGL enabled, first-click residential plans, room photos and floor switching");
   await click(".back-plans");
   await wait(".overhead-floor");

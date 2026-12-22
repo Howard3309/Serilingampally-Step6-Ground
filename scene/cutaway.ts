@@ -1,9 +1,8 @@
 import * as T from "three";
 import { Spring } from "@/architecture/selection";
-import { positionGround } from "./groundProjection";
 import { isBasement, type Level } from "@/data/levels";
 
-// Cross-fade the original site and a single drawing plane. The depth of
+// Cross-fade the site when exposing the selected 3D parking deck. The depth of
 // neither basement is given. Never translate one by a guessed storey height.
 export function section(root: T.Object3D) {
   const site = root.getObjectByName("Site");
@@ -51,10 +50,7 @@ export function section(root: T.Object3D) {
     // Reduce the presentation height of the wall layer only in section mode.
     // The source extrusion and the footprint never change.
     for (const mesh of walls) mesh.scale.y = 1 - 0.87 * cut.value;
-    if (level === "ground") {
-      camera.updateMatrixWorld();
-      positionGround(camera, w, h, cut.value);
-    }
+
     return a || b;
   }
   return update;

@@ -5,7 +5,7 @@ import * as THREE from "three";
 import layout from "@/data/typical-layout.json";
 import { flatIds, floorplates, floors, residences } from "@/data/flats";
 import { corridor, wing, halfX, storey } from "@/data/project";
-import { createVolumes, floorMatrix } from "@/scene/volumes";
+import { createVolumes } from "@/scene/volumes";
 import { selectionPose } from "@/scene/viewpoints";
 import { useViewer, showingPlans } from "@/lib/viewer";
 const [left, top, W, H] = layout.bounds;
@@ -49,7 +49,7 @@ test("Both landings and lift openings connect to the passage on the drawing side
     }
   }
 });
-test("All four projected plans land on the correct 3D hits at every residential level", () => {
+test("All four spatial centres land on the correct volume at every residential level", () => {
   const v = createVolumes();
   for (const { number, base } of floors)
     for (const [w, h] of [
@@ -72,21 +72,20 @@ test("All four projected plans land on the correct 3D hits at every residential 
       v.group.position.y = base;
       v.show(number, 1, null, null);
       v.group.updateMatrixWorld();
-      const matrix = new THREE.Matrix4().fromArray(floorMatrix(camera, w, h, base));
       for (const id of flatIds) {
-        const [x, y, d, g] = layout.flats[id].rect;
-        const q = new THREE.Vector3(x - left + d / 2, y - top + g / 2, 0).applyMatrix4(matrix);
+        const p = floorplates[id];
+        const q = new THREE.Vector3(p.x, base + 1, p.z).project(camera);
         const hit = new THREE.Raycaster();
-        hit.setFromCamera(new THREE.Vector2((q.x * 2) / w - 1, 1 - (q.y * 2) / h), camera);
+        hit.setFromCamera(new THREE.Vector2(q.x, q.y), camera);
         assert.equal(hit.intersectObjects(v.meshes, false)[0].object.userData.id, id);
-        const p = floorplates[id],
-          actual = new THREE.Vector3(p.x, base + storey - 0.06, p.z).project(camera);
-        approx(q.x, ((actual.x + 1) * w) / 2);
-        approx(q.y, ((1 - actual.y) * h) / 2);
-        for (const a of [x, x + d])
-          for (const b of [y, y + g]) {
-            const corner = new THREE.Vector3(a - left, b - top, 0).applyMatrix4(matrix);
-            assert.ok(corner.x >= 0 && corner.y >= 0 && corner.x <= w && corner.y <= h);
+        for (const i of [-1, 1])
+          for (const j of [-1, 1]) {
+            const corner = new THREE.Vector3(
+              p.x + (i * p.width) / 2,
+              base + 1.4,
+              p.z + (j * p.depth) / 2,
+            ).project(camera);
+            assert.ok(Math.abs(corner.x) <= 1 && Math.abs(corner.y) <= 1);
           }
       }
     }

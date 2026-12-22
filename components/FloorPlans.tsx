@@ -4,13 +4,7 @@ import { asset } from "@/lib/asset";
 import layout from "@/data/typical-layout.json";
 import { flatsForFloor, levelLabel, type FlatId } from "@/data/flats";
 import { preload } from "@/lib/images";
-import { useViewer } from "@/lib/viewer";
-
-export function openFurnishedFlat(id: FlatId) {
-  const { dispatch } = useViewer.getState();
-  dispatch({ type: "flat", id });
-  dispatch({ type: "unfold" });
-}
+import { openFurnishedFlat, useViewer } from "@/lib/viewer";
 
 export function FloorBoard({
   level,
@@ -45,16 +39,10 @@ export function FloorBoard({
 }
 
 /** One registration serves the live section, cached orbit and measured overhead view. */
-export function FloorSurface({ level, floating = false }: { level: number; floating?: boolean }) {
+export function FloorSurface({ level }: { level: number }) {
   const [x0, y0, width, height] = layout.bounds;
-  const hover = useViewer((s) => s.hoveredFlat);
   return (
-    <div
-      className={"floor-plates " + (floating ? "projected-floor" : "overhead-floor")}
-      id={floating ? "floor-projection" : undefined}
-      style={floating ? { width, height } : { aspectRatio: width + "/" + height }}
-      aria-hidden={floating || undefined}
-    >
+    <div className="floor-plates overhead-floor" style={{ aspectRatio: width + "/" + height }}>
       <img
         className="shared-passage"
         src={asset("/flats/typical/passage.webp")}
@@ -77,8 +65,8 @@ export function FloorSurface({ level, floating = false }: { level: number; float
             key={id}
             className="flat-tile"
             data-flat={id}
-            data-active={floating && hover === id}
-            id={floating ? undefined : "anchor-" + id}
+
+            id={"anchor-" + id}
             style={{
               left: ((x - x0) * 100) / width + "%",
               top: ((y - y0) * 100) / height + "%",
@@ -86,9 +74,7 @@ export function FloorSurface({ level, floating = false }: { level: number; float
               height: (h * 100) / height + "%",
             }}
           >
-            {floating ? (
-              plan
-            ) : (
+            {
               <button
                 className="unit-marker"
                 type="button"
@@ -114,7 +100,7 @@ export function FloorSurface({ level, floating = false }: { level: number; float
                   <ArrowUpRight size={14} />
                 </div>
               </button>
-            )}
+            }
           </div>
         );
       })}

@@ -17,15 +17,16 @@ import {
 import { Button } from "./ui/button";
 import { OrbitFallback } from "@/scene/OrbitFallback";
 import { project, MODEL_URL } from "@/data/project";
-import { currentLevel, showingPlans, useViewer } from "@/lib/viewer";
+import { currentLevel, showingPlans, useViewer, openFurnishedFlat } from "@/lib/viewer";
 import World from "@/scene/World";
+import { FlatView } from "./FlatView";
 import { Showcase } from "./Showcase";
 import { announcement } from "@/lib/navigation";
 import { connectHistory } from "@/lib/history";
 import { visibleShots } from "@/lib/navigation";
 import { SharedSpaces } from "./SharedSpaces";
 import { flatIds } from "@/data/flats";
-import { FloorPlans, openFurnishedFlat } from "./FloorPlans";
+import { FloorPlans } from "./FloorPlans";
 import { Levels, SelectionUI } from "./Levels";
 
 function Signature() {
@@ -181,7 +182,8 @@ export default function Viewer() {
   const level = useViewer(currentLevel);
   const route = useViewer((s) => s.route);
   const planFirst = useViewer(showingPlans);
-  const detail = route.step !== "level" && route.step !== "overview";
+  const spatial = route.step === "flat" || (route.step === "shot" && route.fromModel);
+  const detail = route.step !== "level" && route.step !== "overview" && route.step !== "flat";
   useEffect(connectHistory, []);
   useEffect(() => {
     if (!detail && typeof level === "number" && document.activeElement === document.body)
@@ -219,6 +221,11 @@ export default function Viewer() {
       if (route.step === "level" && typeof route.level === "number" && /^[1-4]$/.test(e.key)) {
         e.preventDefault();
         openFurnishedFlat(flatIds[Number(e.key) - 1]);
+        return;
+      }
+      if (route.step === "flat" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        state.request(e.key === "ArrowLeft" ? "left" : "right");
+        e.preventDefault();
         return;
       }
       if (route.step !== "level" && route.step !== "overview") {
@@ -275,11 +282,9 @@ export default function Viewer() {
           <div className="shade" />
           <Header />
           <Levels />
-          {planFirst ? (
-            typeof level === "number" && <FloorPlans level={level} live={live} />
-          ) : (
-            <SelectionUI />
-          )}
+          {planFirst
+            ? typeof level === "number" && <FloorPlans level={level} live={live} />
+            : !spatial && <SelectionUI />}
           {stats && (
             <output id="fps" className="fps">
               {live ? "Orbit to measure FPS" : "Cached orbit · WebGL 2 unavailable"}
@@ -322,7 +327,10 @@ export default function Viewer() {
             </span>
           </div>
         </div>
-        <AnimatePresence>{"id" in route && <Showcase key="interior" route={route} />}</AnimatePresence>
+        {spatial && "id" in route && <FlatView route={route} />}
+        <AnimatePresence>
+          {"id" in route && !spatial && <Showcase key="interior" route={route} />}
+        </AnimatePresence>
         <SharedSpaces route={route} live={live} furnished={planFirst} />
         <div className="sr-only" aria-live="polite" aria-atomic="true" id="view-status">
           {level === "terrace" ? "Terrace" : announcement(route)}

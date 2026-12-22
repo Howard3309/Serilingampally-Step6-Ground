@@ -1,3 +1,4 @@
+import { roof, finCrown } from "@/data/project";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
@@ -65,10 +66,10 @@ export function Environment({ materials, shadowSize }: { materials: Surfaces; sh
     fill = useRef<T.HemisphereLight>(null!);
   const { gl, scene, invalidate } = useThree();
   const uniforms = useMemo(() => ({ panorama: { value: hdr }, dusk: { value: 0 } }), [hdr]);
-  const fog = useMemo(() => new T.Fog(air, 133, 341), []);
+  const fog = useMemo(() => new T.Fog(air, 110 + roof, 316 + roof), []);
   const target = useMemo(() => {
     const a = new T.Object3D();
-    a.position.set(0, 16, 0);
+    a.position.set(0, roof * 0.44, 0);
     return a;
   }, []);
   useLayoutEffect(() => {
@@ -147,10 +148,10 @@ export function Environment({ materials, shadowSize }: { materials: Surfaces; sh
         shadow-mapSize={[shadowSize, shadowSize]}
         shadow-camera-left={-50}
         shadow-camera-right={50}
-        shadow-camera-top={42}
-        shadow-camera-bottom={-47}
+        shadow-camera-top={roof + finCrown + 6}
+        shadow-camera-bottom={-51}
         shadow-camera-near={5}
-        shadow-camera-far={214}
+        shadow-camera-far={190 + roof}
         shadow-normalBias={0.032}
         shadow-bias={-0.000085}
         shadow-radius={shadowSize / 820}

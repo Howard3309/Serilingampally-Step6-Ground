@@ -39,9 +39,16 @@ function compare(file: string, groups: T.Object3D[]) {
     writeFileSync(path, JSON.stringify(measured, null, 2) + "\n", { flag: "wx" });
   assert.deepEqual(measured, JSON.parse(readFileSync(path, "utf8")));
 }
-test("Step 1.2 • all ten upper floors and terrace stay frozen", () => {
+test("Step 7 • eleven residential levels and raised terrace", () => {
   assert.equal(building.children.length, FLOOR_COUNT + 4);
-  assert.equal(Math.round(building.getObjectByName("Terrace")!.position.y * 1000), 38410);
+  assert.equal(Math.round(building.getObjectByName("Terrace")!.position.y * 1000), 41620);
   compare("structure-freeze", building.children.slice(3));
 });
 test("Ground and basement drawing snapshots", () => compare("ground", building.children.slice(0, 3)));
+
+import { fingerprint } from "./fingerprint";
+test("Every Step 6 residential mesh, instance transform, UV and tint is unchanged", () => {
+  const original = JSON.parse(readFileSync("tests/step6-floors.json", "utf8"));
+  assert.equal(original.length, 10);
+  assert.deepEqual(building.children.slice(3, 13).map(fingerprint), original);
+});

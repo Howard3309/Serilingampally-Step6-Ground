@@ -8,7 +8,7 @@ export type Route =
   | { step: "overview" }
   | { step: "level"; level: Level }
   | ({ step: "flat" | "plan" } & Detail)
-  | ({ step: "shot"; index: number } & Detail)
+  | ({ step: "shot"; index: number; fromModel?: true } & Detail)
   | { step: "gallery"; level: "ground" | Basement; index: number }
   | { step: "drawing"; level: "ground" | Basement }
   | ({ step: "zone" } & GroundSelection)
@@ -19,6 +19,7 @@ export type Event =
   | { type: "drawing" }
   | { type: "zone"; zone: string }
   | { type: "flat"; id: FlatId }
+  | { type: "plan"; id: FlatId }
   | { type: "unfold" }
   | { type: "shot"; index: number }
   | { type: "back" }
@@ -40,10 +41,7 @@ export function reduceRoute(r: Route, e: Event): Route {
       return overview;
     case "level":
       if (!levelList.includes(e.level)) return r;
-      if (
-        typeof e.level === "number" &&
-        (r.step === "plan" || r.step === "shot" || (r.step === "flat" && !residences[r.id].plan))
-      )
+      if (typeof e.level === "number" && (r.step === "plan" || r.step === "shot"))
         return { ...r, level: e.level };
       if (r.step === "drawing" && isBasement(r.level) && isBasement(e.level)) return { ...r, level: e.level };
       return { step: "level", level: e.level };
@@ -66,6 +64,7 @@ export function reduceRoute(r: Route, e: Event): Route {
       if ((r.step !== "level" && r.step !== "drawing") || r.level !== "ground" || !findZone(e.zone)) return r;
       return { step: "zone", level: r.level, zone: e.zone, fromPlan: r.step === "drawing" };
     }
+    case "plan":
     case "flat":
       if (
         r.step === "overview" ||
@@ -74,17 +73,22 @@ export function reduceRoute(r: Route, e: Event): Route {
         !flatIds.includes(e.id)
       )
         return r;
-      return { step: r.step === "plan" && residences[e.id].plan ? "plan" : "flat", id: e.id, level: r.level };
+      return {
+        step: (e.type === "plan" || r.step === "plan") && residences[e.id].plan ? "plan" : "flat",
+        id: e.id,
+        level: r.level,
+      };
     case "unfold":
       return r.step === "flat" && residences[r.id].plan ? { ...r, step: "plan" } : r;
     case "shot":
       if (!Number.isInteger(e.index) || !visibleShots(r)[e.index]) return r;
       if (r.step === "gallery") return { ...r, index: e.index };
       if (r.step === "zone" || r.step === "zoneShot") return { ...r, step: "zoneShot", index: e.index };
+      if (r.step === "flat") return { ...r, step: "shot", index: e.index, fromModel: true };
       return r.step === "plan" || r.step === "shot" ? { ...r, step: "shot", index: e.index } : r;
     case "back":
       if (r.step === "overview" || r.step === "level") return overview;
-      if (r.step === "shot") return { step: "plan", level: r.level, id: r.id };
+      if (r.step === "shot") return { step: r.fromModel ? "flat" : "plan", level: r.level, id: r.id };
       if (r.step === "zoneShot") return { step: "zone", level: r.level, zone: r.zone, fromPlan: r.fromPlan };
       if (r.step === "zone" && r.fromPlan) return { step: "drawing", level: r.level };
       return { step: "level", level: r.level };
@@ -117,6 +121,7 @@ export function toURL(r: Route, current: URL) {
   if ("zone" in r) p.set("zone", r.zone);
   if (r.step === "drawing" || r.step === "plan" || r.step === "shot" || ("zone" in r && r.fromPlan))
     p.set("view", "plan");
+  if (r.step === "shot" && r.fromModel) p.set("view", "3d");
   if (r.step === "gallery") p.set("view", "gallery");
   if ("index" in r) p.set("shot", String(r.index + 1));
   return url;

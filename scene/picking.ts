@@ -1,11 +1,13 @@
+import { photoHit } from "./angled";
+import { hitShared } from "./dollhouse";
 import * as T from "three";
 import type { FlatId } from "@/data/flats";
-import { currentLevel, useViewer, type Level } from "@/lib/viewer";
+import { currentLevel, useViewer, openFurnishedFlat, type Level } from "@/lib/viewer";
 import { ownerOf, rank } from "@/architecture/selection";
 import { floorplates, isBasement } from "@/data/flats";
 import { halfZ, wing, storey, stilt, slabBottom, corridor } from "@/data/project";
 
-export type Hit = { flat: FlatId } | { level: Level } | null;
+export type Hit = { flat: FlatId } | { level: Level } | { space: string } | null;
 
 // Keep picking independent of OrbitControls. Once a drag, pinch or non-primary
 // pointer starts, neither pointerup can select anything, even back at the origin.
@@ -17,6 +19,7 @@ export function bindPicking(canvas: HTMLCanvasElement, hit: (x: number, y: numbe
   const clear = () => {
     canvas.style.cursor = "";
     useViewer.getState().hoverFloor(null);
+    useViewer.getState().hoverSpace(null);
   };
   const cancelHover = () => {
     cancelAnimationFrame(raf);
@@ -40,6 +43,8 @@ export function bindPicking(canvas: HTMLCanvasElement, hit: (x: number, y: numbe
     if (!pos || active.size) return;
     const result = hit(pos.clientX, pos.clientY);
     canvas.style.cursor = result ? "pointer" : "";
+    useViewer.getState().hoverSpace(result && "space" in result ? result.space : null);
+    if (result && "space" in result) return;
     if (result && "flat" in result) useViewer.getState().hoverFlat(result.flat);
     else useViewer.getState().hoverFloor(result?.level ?? null);
   }
@@ -71,9 +76,19 @@ export function bindPicking(canvas: HTMLCanvasElement, hit: (x: number, y: numbe
     down = null;
     const state = useViewer.getState(),
       result = hit(e.clientX, e.clientY);
+    if (result && "space" in result) {
+      state.dispatch({ type: "gallery" });
+      return;
+    }
+    if (!result && state.selectedFlat) {
+      state.selectFlat(null);
+      return;
+    }
     if (!result) state.clearSelection();
-    else if ("flat" in result) state.selectFlat(result.flat);
-    else state.selectFloor(result.level);
+    else if ("flat" in result) {
+      if (state.selectedFlat) state.selectFlat(result.flat);
+      else openFurnishedFlat(result.flat);
+    } else state.selectFloor(result.level);
   }
   function cancel(e: PointerEvent) {
     active.delete(e.pointerId);
@@ -169,10 +184,18 @@ export function attachPicking(
     ray.setFromCamera(point, camera);
     const flats = getFlats();
     if (flats?.visible && typeof currentLevel(useViewer.getState()) === "number") {
+      const photo = photoHit(x - rect.left, y - rect.top);
+      if (photo) return { flat: photo };
       const volume = ray.intersectObjects(flats.children, false)[0];
       if (volume) return { flat: volume.object.userData.id };
     }
-    if (isBasement(currentLevel(useViewer.getState()))) return null;
+    const state = useViewer.getState();
+    if (isBasement(state.selectedFloor)) {
+      const p = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -0.75), new T.Vector3());
+      const space = p && hitShared(p.x, p.z, state.selectedFloor);
+      return space ? { space } : null;
+    }
+    if (state.selectedFlat) return null;
     const first = ray.intersectObjects(targets, false).find((hit) => {
       for (let n = hit.object.parent; n; n = n.parent) if (!n.visible) return false;
       return true;

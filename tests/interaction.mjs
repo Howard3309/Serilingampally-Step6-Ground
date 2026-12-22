@@ -139,7 +139,7 @@ try {
               g.position.y === bases[i] &&
               g.children.every((c) => !c.isMesh || (!c.material.transparent && c.material.opacity === 1)),
           ) &&
-          scene.getObjectByName("Flat overlays").children.every((n) => !n.visible)
+          !scene.getObjectByName("Selected cutaway").visible
         );
       },
       { home: initial, bases },
@@ -193,10 +193,10 @@ try {
     "2,790 sft",
   ]);
   console.log("3D raycast, floor sync, opacity and lift passed", rest, "resting calls");
-  assert.equal(await page.locator(".flat-mini img").count(), 4);
-  await page.locator("#floor-projection").waitFor();
+  assert.equal(await page.locator(".flat-mini img").count(), 0);
+  await page.locator("#anchor-A1").waitFor();
   await page.locator(".marker-anchor").first().waitFor();
-  // Exercise the furnished image hit area first, well away from the DOM marker.
+  // Exercise the 3D flat hit area first, well away from the DOM marker.
   const a3 = await project([-9, floorBase(7) + storey, 19.5]);
   assert.equal(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, a3), "CANVAS");
   await page.mouse.move(...a3);
@@ -210,7 +210,7 @@ try {
   await page.mouse.click(...a3);
   assert.equal(await page.evaluate(() => window.tower.store.getState().selectedFlat), "A3");
   assert.equal(await page.locator("dialog[open]").count(), 0);
-  // The flat now opens its furnished plan. Dismiss that step before
+  // The flat opens its furnished plan. Dismiss that step before
   // exercising the original exterior floor interruption and reset.
   await page.keyboard.press("Escape");
   await page.keyboard.press("ArrowUp");
@@ -265,7 +265,7 @@ try {
   assert.equal(await page.evaluate(() => window.tower.store.getState().selectedFlat), "A3");
   assert.match(await page.locator(".flat-info").innerText(), /3,037 sft/);
   await page.keyboard.press("Escape");
-  await page.locator("#floor-projection").waitFor();
+  await page.locator("#anchor-A1").waitFor();
   await home();
   await levelAtRest();
   assert.equal(await selection(), null);

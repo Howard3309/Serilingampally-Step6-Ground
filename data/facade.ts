@@ -46,6 +46,7 @@ export type Garden = {
   width: number;
   length: 1 | 2;
   parapet?: boolean;
+  continuation?: boolean;
 };
 export type Run = { start: number; length: number };
 export type Fin = { face: Face; at: number; width: number; thickness: number; offset: number };
@@ -105,6 +106,7 @@ const west = (start: number, short: boolean): Garden[] => {
     run(5, 4.43, 3.12, 2),
     run(7, 0, 4.43, 2),
     run(9, 0, 7.55),
+    { ...run(10, 3.29, 4.26), continuation: true },
     { ...run(FLOOR_COUNT, 3.29, 4.26), parapet: true },
   ];
 };
@@ -117,6 +119,7 @@ const east: Garden[] = [
   { floor: 5, start: 8.09, width: 3.29, length: 2 },
   { floor: 7, start: 3.46, width: 4.63, length: 2 },
   { floor: 9, start: 3.46, width: 7.92, length: 1 },
+  { floor: 10, start: 6.92, width: 4.46, length: 1, continuation: true },
   { floor: FLOOR_COUNT, start: 6.92, width: 4.46, length: 1, parapet: true },
 ];
 

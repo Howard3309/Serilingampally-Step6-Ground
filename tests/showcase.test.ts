@@ -206,14 +206,27 @@ test("settled lift, opacity and material restoration match the unmodified Step 1
   for (const number of ["ground" as const, ...levels.map((l) => l.number)]) {
     dispatch({ type: "level", level: number });
     const selected = settle();
-    if (typeof number === "number") assert.deepEqual(selected, baseline[number].selected);
-    else
+    if (typeof number === "number") {
+      if (number <= 10) assert.deepEqual(selected.slice(0, 11), baseline[number].selected.slice(0, 11));
+      for (const [i, row] of selected.entries()) {
+        assert.equal(row[1], i > number ? 13 + (i - number - 1) * 1.8 : 0);
+        assert.equal(row[2], i === number ? 1 : 0.15);
+      }
+    } else
       for (const [i, m] of motions.entries()) {
         assert.equal(m.lift.value, i ? 13 + (i - 1) * 1.8 : 0);
         assert.equal(m.alpha.value, i ? 0.15 : 1);
       }
     dispatch({ type: "back" });
-    assert.deepEqual(settle(), baseline[typeof number === "number" ? number : 0].restored);
+    const restored = settle();
+    assert.deepEqual(restored.slice(0, 11), baseline[0].restored.slice(0, 11));
+    assert.deepEqual(
+      restored.slice(11).map((row) => [Math.round(row[0] * 100), ...row.slice(1)]),
+      [
+        [3841, 0, 1, 1],
+        [4162, 0, 1, 1],
+      ],
+    );
   }
 });
 test("critically damped plan flight is monotonic with fixed endpoints", () => {

@@ -1,4 +1,3 @@
-import { positionGround } from "./groundProjection";
 import layout from "@/data/typical-layout.json";
 import { reduced } from "@/lib/motion";
 import * as T from "three";
@@ -8,7 +7,9 @@ import { facePoint, fins } from "@/data/facade";
 import { floorplates, floors as schedule, flatIds, quadrants } from "@/data/flats";
 import { currentLevel, useViewer } from "@/lib/viewer";
 import { selectionPose, initial, orbitStep } from "./viewpoints";
-import { createVolumes, positionLabels } from "./volumes";
+import { createDollhouse, isCut, scenePose } from "./dollhouse";
+import { drawSections } from "./software";
+import { createVolumes } from "./volumes";
 import { attachPicking } from "./picking";
 
 // Canvas-only section view for machines without a WebGL 2 context. The overview
@@ -25,6 +26,9 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
   const scale = corridor / layout.corridor[2];
   const passageNorth = wing.gap / 2 + wing.eastDepth - (layout.corridor[1] - layout.bounds[1]) * scale;
   const passageLength = (layout.corridor[3] + layout.stairs[1][3] + 7.08) * scale;
+  const models = createDollhouse(draw),
+    tx = new Spring(0),
+    tz = new Spring(0);
   const volumes = createVolumes();
   const unbind = attachPicking(
     canvas,
@@ -38,7 +42,7 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
     radius = new Spring(initial.r);
   const v = new T.Vector3(),
     centre = new T.Vector3();
-  let selectedAngle: number | null = null;
+  const b1Lift = new Spring(0);
   const orbit = new Spring(initial.a);
   let last = 0,
     raf = 0;
@@ -50,10 +54,10 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
       aspect = w / h,
       dpr = w / canvas.clientWidth;
     const raw = initial.a + i * orbitStep;
-    const pose = selection === null ? initial : selectionPose(selection, aspect, raw);
-    if (typeof selection === "number" || selection === "ground") selectedAngle ??= raw;
-    else selectedAngle = null;
-    const desired = selectedAngle === null ? raw : pose.a + raw - selectedAngle;
+    const pose =
+      scenePose(selection, useViewer.getState().selectedFlat, aspect) ??
+      (selection === null ? initial : selectionPose(selection, aspect, raw));
+    const desired = isCut(selection) ? pose.a + i * orbitStep : raw;
     const now = performance.now(),
       dt = reduced() ? 3 : last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
     let running = false;
@@ -67,7 +71,7 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
     const p = advance(polar, pose.p),
       r = advance(radius, pose.r),
       y = advance(target, pose.y);
-    centre.set(0, y, 0);
+    centre.set(advance(tx, pose.x ?? 0), y, advance(tz, pose.z ?? 0));
     camera.position.setFromSphericalCoords(r, p, angle).add(centre);
     camera.lookAt(centre);
     const framedH = ((h * 0.285) / Math.max(0.285, 0.239 / aspect)) * zoom;
@@ -160,7 +164,7 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
             : null;
       if (level === selection) base = floorY + (record ? record.height - record.pitch : 0);
       const highlight = level === hoveredFloor;
-      if ((!amount && !highlight) || (selection === "ground" && level === "ground")) continue;
+      if ((!amount && !highlight) || (isCut(selection) && level === selection)) continue;
       for (let band = 0; band < (record?.bands ?? 1); band++) {
         const bottom = floorY + slabBottom + band * (record?.pitch ?? 0);
         const height = record?.pitch ?? finCrown - slabBottom;
@@ -218,13 +222,17 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
         }
       }
     }
-    if (selection === "ground") positionGround(camera, canvas.clientWidth, canvas.clientHeight, amount);
+
     volumes.group.visible = typeof selection === "number";
     if (typeof selection === "number") {
       volumes.group.position.y = base;
       volumes.group.updateMatrixWorld();
-      positionLabels(camera, canvas.clientWidth, canvas.clientHeight, base, amount);
     }
+    ctx.globalAlpha = 1;
+    running = models.update(camera, canvas.clientWidth, canvas.clientHeight, dt, base) || running;
+    const raised = advance(b1Lift, selection === "basement-2" ? targetFor("basement", "basement-2").lift : 0);
+    if (selection === "basement-2") drawSections(ctx, camera, models.active(), raised, true);
+    if (isCut(selection)) drawSections(ctx, camera, models.active(), base);
     ctx.restore();
     last = running ? now : 0;
     if (running && !raf)
@@ -239,6 +247,7 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
     dispose() {
       cancelAnimationFrame(raf);
       unbind();
+      models.dispose();
       volumes.dispose();
     },
   };

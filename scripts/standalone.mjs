@@ -3,6 +3,13 @@ import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import tailwind from "tailwindcss";
 import postcss from "postcss";
 const assets = {};
+const flatModels = Object.values(JSON.parse(readFileSync("data/modelIndex.json", "utf8")));
+if (flatModels.length)
+  for (const url of [
+    ...flatModels,
+    ...["draco_decoder.js", "draco_wasm_wrapper.js", "draco_decoder.wasm"].map((f) => "/draco/" + f),
+  ])
+    assets[url] = "data:application/octet-stream;base64," + readFileSync("public" + url).toString("base64");
 for (const file of readdirSync("public/maps")) {
   const type = file.endsWith(".hdr") ? "application/octet-stream" : "image/" + file.split(".").pop();
   assets["/maps/" + file] =

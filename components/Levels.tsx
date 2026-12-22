@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Map, Layers3, X, ChevronUp, ChevronDown, Building2, Check } from "lucide-react";
-import { currentLevel, levelLabel, useViewer, type Level } from "@/lib/viewer";
+import { currentLevel, levelLabel, useViewer, openFurnishedFlat, type Level } from "@/lib/viewer";
 import { levelList, flatsForFloor, statusInfo, type Flat } from "@/data/flats";
-import { FloorSurface } from "./FloorPlans";
+import { AngledImage } from "./AngledImage";
 import { placeTooltip } from "@/scene/volumes";
 
 const choices: Level[] = levelList;
@@ -146,7 +146,7 @@ function FlatMarker({ flat }: { flat: Flat }) {
     (s) => s.hoveredFlat === flat.id || (!s.hoveredFlat && s.selectedFlat === flat.id),
   );
   const selected = useViewer((s) => s.selectedFlat === flat.id);
-  const { selectFlat, hoverFlat } = useViewer.getState();
+  const { hoverFlat } = useViewer.getState();
   const style = { "--dot": statusInfo[flat.status].color } as CSSProperties;
   const area = flat.area.toLocaleString("en-IN");
   const price = "₹" + (flat.price / 1e7).toFixed(2) + " Cr";
@@ -184,7 +184,7 @@ function FlatMarker({ flat }: { flat: Flat }) {
           if (e.currentTarget.matches(":focus-visible")) hoverFlat(flat.id);
         }}
         onBlur={() => hoverFlat(null)}
-        onClick={() => selectFlat(flat.id)}
+        onClick={() => openFurnishedFlat(flat.id)}
       >
         <i />
         {flat.id}
@@ -217,8 +217,14 @@ export function SelectionUI() {
   const flats = typeof selected === "number" ? flatsForFloor(selected) : [];
   return (
     <>
+      {flats.length > 0 && (
+        <div className="angled-flats" aria-hidden>
+          {flats.map(({ id }) => (
+            <AngledImage key={id} id={id} />
+          ))}
+        </div>
+      )}
       <div className="flat-layer">
-        {typeof selected === "number" && <FloorSurface level={selected} floating />}
         {flats.map((flat) => (
           <FlatMarker key={flat.id} flat={flat} />
         ))}
@@ -237,6 +243,16 @@ export function SelectionUI() {
               {flats.length > 0 && <span>Select a flat</span>}
               {selected === "ground" && <span>Select a space</span>}
             </div>
+            {selected !== "terrace" && (
+              <button
+                className="angle-reset"
+                title="Return to 45° view"
+                aria-label="Return to 45 degree view"
+                onClick={() => useViewer.getState().request("render")}
+              >
+                45°
+              </button>
+            )}
             {(flats.length > 0 || selected === "ground") && (
               <button
                 className="back-plans"

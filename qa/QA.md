@@ -1,3 +1,9 @@
+# Serilingampally · Step 7 verification
+
+[Latest QA and screenshots](step7/README.md) · [East road](step7/east-comparison.jpg) · [North elevation](step7/north-comparison.jpg) · [Basement 02](step7/basement-2-45.jpg)
+
+The following section records the previous releases.
+
 # Serilingampally · Step 6 verification
 
 [Exterior](ground6/live-exterior.jpg) · [Ground](ground6/live-ground.jpg) · [Hover](ground6/live-hover.jpg) · [Full plan](ground6/live-overhead.jpg) · [Reception](ground6/live-reception.jpg) · [Phone](ground6/live-phone.jpg) · [Space list](ground6/live-phone-list.jpg) · [Night](ground6/cached-night.jpg)

@@ -53,7 +53,7 @@ try {
   await p.waitForSelector("main[data-night=true]");
   await p.mouse.move(2, 2);
   await p.waitForTimeout(680);
-  await p.screenshot({ path: "qa/ground6/cached-night.jpg", quality: 91 });
+  await p.screenshot({ path: "qa/step7/cached-night.jpg", quality: 91 });
   await p.locator("#foot-dining").click();
   await p.locator(".zone-visual img[data-loaded=true]").waitFor();
   assert.ok(p.url().includes("zone=dining"));

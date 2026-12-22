@@ -1,0 +1,15 @@
+floor 90 degrees
+floor 180 degrees
+floor 270 degrees
+floor 360 degrees
+PASS floor full revolution, large drag and 45° reset
+ground 90 degrees
+ground 180 degrees
+ground 270 degrees
+ground 360 degrees
+PASS ground full revolution, large drag and 45° reset
+Checking artwork, plan and shortcut A1
+Checking artwork, plan and shortcut A2
+Checking artwork, plan and shortcut A3
+Checking artwork, plan and shortcut A4
+PASS 11 levels with 4K artwork and all four plan targets by image and keyboard

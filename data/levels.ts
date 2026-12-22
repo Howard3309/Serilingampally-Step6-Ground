@@ -19,6 +19,7 @@ const samples = [
   [211, 214, 232, 211],
   [212, 215, 234, 212],
   [213, 217, 235, 213],
+  [214, 218, 236, 214], // Floor 11, sample only
 ];
 export const mockPrice = (floor: number, index: number) => samples[floor - 1][index] * 100000;
 const overrides: Record<number, Overrides> = {};

@@ -50,19 +50,6 @@ export function surfaces(textures: T.Texture[]) {
     roughness: 0.29,
     side: T.DoubleSide,
   });
-  const neighbour = base("East neighbour", 0xffffff);
-  neighbour.onBeforeCompile = (shader) => {
-    // Keep the same sight line as the foreground tree cutaway when
-    // the user moves behind the neighbouring block on the east road.
-    shader.vertexShader = shader.vertexShader.replace(
-      "#include <project_vertex>",
-      `
-    #include <project_vertex>
-    if(cameraPosition.x < -38. && abs(cameraPosition.z)<-.92*cameraPosition.x)
-       gl_Position=vec4(2.,2.,2.,1.);
-   `,
-    );
-  };
   const metal = base("Graphite", 0x505461);
   const render = map(19, 0.39);
   const plaster = map(16);
@@ -267,7 +254,6 @@ export function surfaces(textures: T.Texture[]) {
   });
   for (const material of [
     paint,
-    neighbour,
     asphalt,
     pavers,
     markings,
@@ -348,7 +334,6 @@ export function surfaces(textures: T.Texture[]) {
     led,
     lantern,
     paint,
-    neighbour,
     asphalt,
     pavers,
     grass,

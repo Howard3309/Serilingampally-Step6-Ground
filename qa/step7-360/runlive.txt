@@ -1,0 +1,21 @@
+floor-11-45 227 Floor 11, select a flat null
+floor-11-orbit 243 Floor 11, select a flat [ 0.49756508176272973, 4.841152238457491 ]
+floor-7-45 218 Floor 7, select a flat null
+floor-7-orbit 234 Floor 7, select a flat [ 0.49756508176272973, 4.841152238457469 ]
+flat-A1-45 180 Floor 7, Flat A1 [ -0.023668494915536353, 1.8418747797132928 ]
+flat-A1-orbit 212 Floor 7, Flat A1 [ 0.046940542049433986, 1.842321884556175 ]
+flat-A2-45 215 Floor 7, Flat A2 [ -0.6283638857499341, 11.977603652536173 ]
+flat-A2-orbit 213 Floor 7, Flat A2 [ -0.10975271980461665, 11.960794487879788 ]
+flat-A3-45 214 Floor 7, Flat A3 [ -0.5555068778628769, 11.289448931174451 ]
+flat-A3-orbit 217 Floor 7, Flat A3 [ -0.06106923553488297, 11.275131570905073 ]
+flat-A4-45 180 Floor 7, Flat A4 [ -0.17470538988831663, 1.8421325410691303 ]
+flat-A4-orbit 211 Floor 7, Flat A4 [ -0.09645059453243121, 1.8365899526123108 ]
+floor-1-45 165 Floor 1, select a flat null
+floor-1-orbit 181 Floor 1, select a flat [ 0.49756508176272973, 4.841152238457447 ]
+ground-45 207 Ground, select a zone null
+ground-orbit 204 Ground, select a zone null
+basement-45 125 Basement 01, parking null
+basement-orbit 124 Basement 01, parking null
+basement-2-45 121 Basement 02, parking null
+basement-2-orbit 121 Basement 02, parking null
+PASS cutaway camera, hover, room photos, parking and navigation

@@ -1,3 +1,4 @@
+import { isCut, scenePose } from "./dollhouse";
 import { useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
@@ -10,9 +11,9 @@ import { hasPlan } from "@/lib/navigation";
 import { time, reduced } from "@/lib/motion";
 import { sheetPose, unfoldCamera } from "./unfold";
 import { motionDpr } from "./quality";
-import { initial, selectionPose, type Pose } from "./viewpoints";
+import { initial, selectionPose, openingAngle, type Pose } from "./viewpoints";
 const { a: homeAngle, y: homeTarget, r: distance, p: homePolar } = initial;
-const minDistance = 43,
+const minDistance = 19,
   maxDistance = 151;
 const aim = new T.Vector3(0, homeTarget, 0);
 export const homePosition = new T.Vector3().setFromSphericalCoords(distance, homePolar, homeAngle).add(aim);
@@ -43,8 +44,12 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
     const level = currentLevel(useViewer.getState()),
       c = controls.current;
     if (c && level !== null && previousAspect.current !== null && previousAspect.current !== aspect) {
-      const destination = selectionPose(level, aspect, c.getAzimuthalAngle());
-      const old = selectionPose(level, previousAspect.current, destination.a);
+      const flat = useViewer.getState().selectedFlat;
+      const destination =
+        scenePose(level, flat, aspect) ?? selectionPose(level, aspect, c.getAzimuthalAngle());
+      const old =
+        scenePose(level, flat, previousAspect.current) ??
+        selectionPose(level, previousAspect.current, destination.a);
       if (fly.current) fly.current.r = destination.r;
       else if (Math.abs(c.getDistance() - old.r) < 0.5) {
         fly.current = { ...destination, a: c.getAzimuthalAngle(), p: c.getPolarAngle(), y: c.target.y };
@@ -104,7 +109,10 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
     const selected = currentLevel(useViewer.getState());
     if (selected !== null) {
       before.current = { ...initial };
-      transition(selectionPose(selected, camera.aspect, c.getAzimuthalAngle()));
+      transition(
+        scenePose(selected, useViewer.getState().selectedFlat, camera.aspect) ??
+          selectionPose(selected, camera.aspect, c.getAzimuthalAngle()),
+      );
     }
     const unsubscribe = useViewer.subscribe((next, last) => {
       const { action, route } = next,
@@ -114,18 +122,28 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
         ("id" in route && "id" in last.route && route.id !== last.route.id)
       )
         invalidate();
-      if (selectedFloor !== currentLevel(last)) {
+      if (selectedFloor !== currentLevel(last) || next.selectedFlat !== last.selectedFlat) {
         if (selectedFloor === null) {
           transition(before.current ?? { ...initial });
           before.current = null;
         } else {
           if (currentLevel(last) === null) before.current = pose();
-          transition(selectionPose(selectedFloor, camera.aspect, c.getAzimuthalAngle()));
+          transition(
+            scenePose(selectedFloor, next.selectedFlat, camera.aspect) ??
+              selectionPose(selectedFloor, camera.aspect, c.getAzimuthalAngle()),
+          );
         }
       }
       if (!action || last.action === action) return;
-      const now = fly.current ?? pose();
+      const now = { x: c.target.x, z: c.target.z, ...(fly.current ?? pose()) };
       switch (action.type) {
+        case "render":
+          if (selectedFloor === null) return;
+          transition(
+            scenePose(selectedFloor, next.selectedFlat, camera.aspect) ??
+              selectionPose(selectedFloor, camera.aspect, c.getAzimuthalAngle()),
+          );
+          return;
         case "closer":
           now.r = Math.max(minDistance, now.r * 0.805);
           break;
@@ -136,10 +154,10 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
           now.a = 0;
           break;
         case "left":
-          now.a -= 0.22;
+          now.a -= isCut(selectedFloor) ? Math.PI / 12 : 0.22;
           break;
         case "right":
-          now.a += 0.22;
+          now.a += isCut(selectedFloor) ? Math.PI / 12 : 0.22;
           break;
         case "up":
           now.p = Math.max(0.19, now.p - 0.11);
@@ -150,6 +168,10 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
         case "reset":
           Object.assign(now, { r: distance, a: homeAngle, p: homePolar, y: homeTarget });
           break;
+      }
+      if (isCut(selectedFloor)) {
+        if (action.type === "north") now.a = openingAngle(selectedFloor);
+        now.p = T.MathUtils.clamp(now.p, Math.PI / 6, Math.PI / 3);
       }
       transition(now);
     });
@@ -165,7 +187,10 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
     const c = controls.current;
     if (!c) return;
     const state = useViewer.getState();
-    if (hasPlan(state.route)) {
+    if (
+      hasPlan(state.route) &&
+      (state.route.step === "plan" || (state.route.step === "shot" && !state.route.fromModel))
+    ) {
       const plane = sheetPose(camera, state.route);
       if (!plane) {
         return;
@@ -176,7 +201,7 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
           start: performance.now(),
           target,
           offset: new T.Spherical().setFromVector3(camera.position.clone().sub(target)),
-          fraction: state.route.step === "flat" ? 0 : 1,
+          fraction: 1,
         };
       }
       const f = flight.current;
@@ -196,9 +221,12 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
       const f = flight.current;
       const selected = currentLevel(state);
       const dest =
-        selected !== null ? selectionPose(selected, camera.aspect, f.offset.theta) : (fly.current ?? initial);
+        selected !== null
+          ? (scenePose(selected, state.selectedFlat, camera.aspect) ??
+            selectionPose(selected, camera.aspect, f.offset.theta))
+          : (fly.current ?? initial);
       c.enabled = true;
-      c.target.set(0, dest.y, 0);
+      c.target.set(dest.x ?? 0, dest.y, dest.z ?? 0);
       camera.position.setFromSphericalCoords(dest.r, dest.p, dest.a).add(c.target);
       camera.lookAt(c.target);
       flight.current = null;
@@ -206,16 +234,24 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
       scheduleRestore.current();
       invalidate();
     }
+    const cut = isCut(state.selectedFloor);
+    const limited = cut && !fly.current;
+    // OrbitControls defaults to infinite azimuth. Only limit elevation.
+    c.minPolarAngle = limited ? Math.PI / 6 : 0.19;
+    c.maxPolarAngle = limited ? Math.PI / 3 : 1.704;
+    c.enablePan = !cut;
     // OrbitControls damps per update, compensate for high refresh and slow frames.
     c.dampingFactor = T.MathUtils.clamp(1 - Math.exp(-7.4 * dt), 0.05, 0.84);
     // A low pan followed by a steep tilt must clear the terrace, even at full zoom.
-    c.minDistance = Math.max(
-      minDistance,
-      Math.min(
-        (roof + 5 - c.target.y) / Math.max(0.001, Math.cos(c.getPolarAngle())),
-        32 / Math.max(0.001, Math.sin(c.getPolarAngle())),
-      ),
-    );
+    c.minDistance = cut
+      ? minDistance
+      : Math.max(
+          43,
+          Math.min(
+            (roof + 5 - c.target.y) / Math.max(0.001, Math.cos(c.getPolarAngle())),
+            32 / Math.max(0.001, Math.sin(c.getPolarAngle())),
+          ),
+        );
     const tween = fly.current;
     if (tween) {
       moving.current = true;
@@ -229,15 +265,20 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
         Math.abs(da) +
           Math.abs(p - tween.p) +
           Math.abs(d - tween.r) / 100 +
-          Math.abs(c.target.y - tween.y) / 60 <
+          (Math.abs(c.target.y - tween.y) +
+            Math.abs(c.target.x - (tween.x ?? 0)) +
+            Math.abs(c.target.z - (tween.z ?? 0))) /
+            60 <
         0.001;
       const k = done || reduced() ? 1 : 1 - Math.exp(-8.4 * (first.current ? 1 / 60 : Math.min(0.23, dt)));
       first.current = false;
       c.target.y += (tween.y - c.target.y) * k;
+      c.target.x += ((tween.x ?? 0) - c.target.x) * k;
+      c.target.z += ((tween.z ?? 0) - c.target.z) * k;
       camera.position
         .setFromSphericalCoords(d + (tween.r - d) * k, p + (tween.p - p) * k, a + da * k)
         .add(c.target);
-      if (done) {
+      if (done || reduced()) {
         fly.current = null;
         scheduleRestore.current();
       }
@@ -263,7 +304,7 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
   }, -0.25);
   useFrame(() => {
     const c = controls.current;
-    if (!c || flight.current) return;
+    if (!c || flight.current || fly.current || isCut(useViewer.getState().selectedFloor)) return;
     // Keep the target on the building axis and all camera paths above the road.
     const height = T.MathUtils.clamp(
       c.target.y,

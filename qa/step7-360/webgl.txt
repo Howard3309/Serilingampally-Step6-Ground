@@ -1,0 +1,16 @@
+floor 90 degrees
+floor 180 degrees
+floor 270 degrees
+floor 360 degrees
+PASS floor full revolution, large drag and 45° reset
+ground 90 degrees
+ground 180 degrees
+ground 270 degrees
+ground 360 degrees
+Separate Ground check after resuming
+Ground image ready [ 4096, 2982 ]
+After drag [
+  'rotate(3.02725rad)',
+  '?quality=low&inspect=1&campaign=review&level=ground'
+]
+PASS Ground drag and 45° reset

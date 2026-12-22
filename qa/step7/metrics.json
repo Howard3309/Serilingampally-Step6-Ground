@@ -1,0 +1,106 @@
+{
+  "browser": "158.0.8127.0",
+  "viewport": "1280 x 800, DPR 1",
+  "quality": "low",
+  "runs": [
+    {
+      "name": "overview",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "lcp": {
+        "ms": 692,
+        "element": "H1",
+        "asset": "Serilingampally"
+      },
+      "readyMs": 22974,
+      "jsEncodedBytes": 619473,
+      "jsDecodedBytes": 1987194,
+      "jsFiles": 12,
+      "lastRenderedFrameCalls": 239,
+      "frame": 23,
+      "model": [
+        "Basement_02",
+        "Basement_01",
+        "Ground",
+        "Floor_01",
+        "Floor_02",
+        "Floor_03",
+        "Floor_04",
+        "Floor_05",
+        "Floor_06",
+        "Floor_07",
+        "Floor_08",
+        "Floor_09",
+        "Floor_10",
+        "Floor_11",
+        "Terrace"
+      ],
+      "idleFrames": 0
+    },
+    {
+      "name": "floor11",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "lcp": {
+        "ms": 1900,
+        "element": "H1",
+        "asset": "Serilingampally"
+      },
+      "readyMs": 30735,
+      "jsEncodedBytes": 619473,
+      "jsDecodedBytes": 1987194,
+      "jsFiles": 12,
+      "lastRenderedFrameCalls": 243,
+      "frame": 29,
+      "model": [
+        "Basement_02",
+        "Basement_01",
+        "Ground",
+        "Floor_01",
+        "Floor_02",
+        "Floor_03",
+        "Floor_04",
+        "Floor_05",
+        "Floor_06",
+        "Floor_07",
+        "Floor_08",
+        "Floor_09",
+        "Floor_10",
+        "Floor_11",
+        "Terrace"
+      ],
+      "idleFrames": 0
+    },
+    {
+      "name": "plan",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "lcp": {
+        "ms": 1624,
+        "element": "IMG",
+        "asset": "plan-ff7293a2350214-1280.avif"
+      },
+      "readyMs": 2669,
+      "jsEncodedBytes": 619473,
+      "jsDecodedBytes": 1987194,
+      "jsFiles": 12,
+      "lastRenderedFrameCalls": 1,
+      "frame": 20,
+      "model": [
+        "Basement_02",
+        "Basement_01",
+        "Ground",
+        "Floor_01",
+        "Floor_02",
+        "Floor_03",
+        "Floor_04",
+        "Floor_05",
+        "Floor_06",
+        "Floor_07",
+        "Floor_08",
+        "Floor_09",
+        "Floor_10",
+        "Floor_11",
+        "Terrace"
+      ],
+      "idleFrames": 0
+    }
+  ]
+}

@@ -17,7 +17,7 @@ try {
   page.on("console", (message) => {
     if (message.type() === "error") failures.push(message.text().slice(0, 480));
   });
-  await page.goto(pathToFileURL(resolve("preview/Serilingampally.html")).href + "?inspect=1&quality=high");
+  await page.goto(pathToFileURL(resolve("preview/Serilingampally.html")).href + "?inspect=1&quality=low");
   await page.waitForSelector("main[data-ready=true]", { timeout: 240000 });
   const floors = await page.evaluate(
     () =>
@@ -25,12 +25,17 @@ try {
         .getObjectByName("Residences")
         .children.filter((group) => group.userData.kind === "floor").length,
   );
-  if (floors !== FLOOR_COUNT)
+  if (
+    floors !== FLOOR_COUNT ||
+    !(await page.evaluate(
+      () => Math.abs(window.tower.scene.getObjectByName("Terrace").position.y - 41.62) < 1e-5,
+    ))
+  )
     throw new Error("Rebuild the offline preview and check WebGL 2 before rendering.");
   // Match the common output size once to avoid re-allocating all MSAA,
   // depth and half-resolution buffers twice for every azimuth.
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.waitForFunction(() => window.tower.gl.domElement.width === 1440, undefined, { timeout: 300000 });
+  await page.setViewportSize({ width: 960, height: 600 });
+  await page.waitForFunction(() => window.tower.gl.domElement.width > 400, undefined, { timeout: 300000 });
   for (const period of ["day", "night"]) {
     if (period === "night") {
       await page.getByRole("button", { name: "Night" }).click();
@@ -46,7 +51,7 @@ try {
           const aim = view.position.clone().set(0, initial.y, 0);
           view.position.setFromSphericalCoords(initial.r, initial.p, initial.a + index * orbitStep).add(aim);
           view.lookAt(aim);
-          const base = index === 0 ? 1920 : 1440;
+          const base = index === 0 ? 1600 : 1200;
 
           view.aspect = 1.6;
           view.updateProjectionMatrix();

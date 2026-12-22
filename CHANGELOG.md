@@ -1,3 +1,237 @@
+# Serilingampally · Step 7 · 3D floor and parking selection
+
+## 45° views and unrestricted orbit
+
+- Added the four furnished renders to every residential selection and restored the existing Ground perspective. The camera and cutaway retain the original 3D assets during a drag and when viewing other sides. Added **45°** to return directly to the opening shot without clearing the selected floor. Removed the horizontal stop in WebGL and the software viewer.
+- Clicking any apartment image or badge and pressing 1–4 now open the matching furnished plan. The eight photo targets, gallery, full plans, level switching and old 3D links remain available. Ground keeps 31 selections. The existing basements use the same full orbit and reset.
+- Added `components/AngledImage.tsx`, `scene/angled.ts`, `data/angledGround.ts`, `scripts/angled-assets.mjs`, and the 1440 and 4096 px versions of A1, A2, A3, A4 and ground under `public/flats/angled/`.
+- Updated `app/globals.css`, `components/{FloorPlans,Levels,ResponsiveImage,SharedSpaces,Viewer}.tsx`, `lib/{navigation,viewer}.ts`, `scene/{Camera,OrbitFallback,Selection}.tsx` and `scene/{cutaway,dollhouse,groundProjection,picking,projected,software,viewpoints}.ts`. The artwork uses the existing level motion. The site, structural geometry, gallery contents and individual plan layouts are unchanged.
+- Updated `package.json` and added `tests/orbit-360.mjs` for actual camera headings and a full turn in each renderer. Updated `tests/step7.test.ts` and `tests/step7.mjs` for the northwest Ground view, single-step plan route, 4K sources, zone coverage and 3D handoff. Changed `tests/{cached,floor-boards,floor-motion,interaction,plans-live,showcase}.mjs` to expect the plan on the first flat click.
+- Updated `README.md`, `ASSUMPTIONS.md`, this changelog and [browser evidence](qa/step7-360/README.md). Earlier notes below describe Step 7 before this update.
+
+## What changed
+
+- Extended the same tower builder to eleven residential storeys. Ground remains 6.31 m, the storey pitch remains 3.21 m and the terrace datum is 41.62 m. Preserved the ten lower exterior groups, including the broad garden band and the existing tenth-floor planting slice. The final screen, roof and parapet follow Floor 11. Updated camera, fog, shadow coverage, sample inventory, the URL range, reference framing and all 48 orbit images.
+- Removed the single East neighbour batch of 440 instances including mass, end stair bay, reveals, window strips, mullions and bands. Removed its dedicated material and cut-away shader. There were no independent shadow casters or pick objects for this building. No additional adjacent block was present in the site, batching or environment code. Kept the security cabin, vehicular entry, canopy, cars, trees, roads and distant silhouettes, whose centres start at 162 m.
+- Replaced the default apartment-image projection with a lazy reusable 3D section. Each flat uses up to four instanced primitive batches. The core has its own geometry. There are no added real lights. LevelMotion still drives the tower groups and cloned materials. Cutaway contents and hit regions are drawn only on demand. The optional overhead plan and photo assets remain intact. The low tier shares additional guard geometry. The software path rasterises actual triangles.
+- Added focused apartment views, 0.6 m hover and illuminated edges, room markers projected from world coordinates and a direct photo return path. Ground keeps the same drawing register and 31 selections. The two parking decks share 37 marked car locations, two lifts, two stairs, columns and the direction-marked ramp. Basement 02 raises Basement 01 as a second translucent instance stream. Both use the original gallery and plan.
+- See [how to supply individual GLBs](public/models/flats/README.md), [assumptions and open questions](ASSUMPTIONS.md), [test results](qa/step7/README.md) and [paired views](qa/step7/index.html). The standalone viewer and review can be rebuilt from the included sources.
+
+## Deliberate test changes
+
+| Files under tests | Reason |
+| --- | --- |
+| architecture.test.ts | Replaced the positive East neighbour assertion with a dedicated absence test. Retained entrance and canopy checks. |
+| structure-freeze.test.ts, structure-freeze.json, fingerprint.ts, step6-floors.json | Regenerated only the residential and roof snapshot. Added a separate comparison against the ten original mesh fingerprints, including transforms, UVs and instance colours. Ground and basement snapshots stay unchanged. |
+| showcase.test.ts, restore.mjs | Compare original motion rows through Floor 10 and check Floor 11 and terrace explicitly. Kept the original Step 1.2 baseline file. |
+| typical.test.ts | Project and raycast actual flat centres at each level and verify the footprint corners fit. Removed the artwork homography dependency. |
+| floor-boards.mjs, floor-motion.mjs, plans-live.mjs, interaction.mjs | Test eleven storeys, 3D markers, flat focus, camera movement and explicit entry into the optional plan. |
+| cached.mjs, showcase.mjs | Enter Flat plan from the 3D view before checking existing plan and photo behaviour. |
+| ground6.mjs, ground-motion.mjs, spaces.mjs | Check eleven lifted floors and roof, count only the 31 identified Ground hits, target the active parking geometry and keep new evidence separate. |
+| elevations.mjs, metrics.mjs | Correct count and roof caption. Measure a direct Floor 11 URL and allow camera motion to settle before idle sampling. |
+| step7.test.ts, step7.mjs | New data, model dispatch, anchor, parking, camera, hover, URL, parallax, gallery and low-tier checks. |
+
+## Step 7 file register
+
+This register compares the shipped source archive with Serilingampally-Step6-Ground.zip. Generated evidence and the orbit cache are included. The remaining historical entries below the register describe earlier versions.
+
+### Project and tests
+
+- Updated `ASSUMPTIONS.md`
+- Updated `CHANGELOG.md`
+- Updated `README.md`
+- Updated `app/globals.css`
+- Updated `architecture/facade.ts`
+- Added `architecture/flatLoader.ts`
+- Added `architecture/flatRooms.ts`
+- Added `architecture/kit.ts`
+- Updated `architecture/materials.ts`
+- Added `architecture/sectionRooms.ts`
+- Updated `architecture/selection.ts`
+- Updated `architecture/street.ts`
+- Added `components/FlatView.tsx`
+- Updated `components/FloorPlans.tsx`
+- Updated `components/Levels.tsx`
+- Updated `components/SharedSpaces.tsx`
+- Updated `components/Viewer.tsx`
+- Updated `data/facade.ts`
+- Updated `data/levels.ts`
+- Added `data/modelIndex.json`
+- Updated `data/project.ts`
+- Updated `lib/navigation.ts`
+- Updated `lib/viewer.ts`
+- Updated `package.json`
+- Added `public/draco/README.md`
+- Added `public/draco/draco_decoder.js`
+- Added `public/draco/draco_decoder.wasm`
+- Added `public/draco/draco_wasm_wrapper.js`
+- Added `public/models/flats/README.md`
+- Updated `scene/Camera.tsx`
+- Updated `scene/Environment.tsx`
+- Updated `scene/OrbitFallback.tsx`
+- Updated `scene/Selection.tsx`
+- Updated `scene/cutaway.ts`
+- Added `scene/dollhouse.ts`
+- Updated `scene/groundProjection.ts`
+- Updated `scene/lowBatches.ts`
+- Updated `scene/picking.ts`
+- Updated `scene/projected.ts`
+- Added `scene/software.ts`
+- Updated `scene/viewpoints.ts`
+- Updated `scene/volumes.ts`
+- Updated `scripts/compare-renders.mjs`
+- Added `scripts/flat-assets.mjs`
+- Updated `scripts/render-views.mjs`
+- Updated `scripts/standalone.mjs`
+- Added `scripts/step7-review.mjs`
+- Added `scripts/step7-views.mjs`
+- Updated `tests/architecture.test.ts`
+- Updated `tests/cached.mjs`
+- Updated `tests/elevations.mjs`
+- Added `tests/fingerprint.ts`
+- Updated `tests/floor-boards.mjs`
+- Updated `tests/floor-motion.mjs`
+- Updated `tests/ground-motion.mjs`
+- Updated `tests/ground6.mjs`
+- Updated `tests/interaction.mjs`
+- Updated `tests/metrics.mjs`
+- Updated `tests/plans-live.mjs`
+- Updated `tests/restore.mjs`
+- Updated `tests/showcase.mjs`
+- Updated `tests/showcase.test.ts`
+- Updated `tests/spaces.mjs`
+- Added `tests/step6-floors.json`
+- Added `tests/step7.mjs`
+- Added `tests/step7.test.ts`
+- Updated `tests/structure-freeze.json`
+- Updated `tests/structure-freeze.test.ts`
+- Updated `tests/typical.test.ts`
+
+### Cached exterior views
+
+- Updated `public/orbit/day-0.webp`
+- Updated `public/orbit/day-1.webp`
+- Updated `public/orbit/day-10.webp`
+- Updated `public/orbit/day-11.webp`
+- Updated `public/orbit/day-12.webp`
+- Updated `public/orbit/day-13.webp`
+- Updated `public/orbit/day-14.webp`
+- Updated `public/orbit/day-15.webp`
+- Updated `public/orbit/day-16.webp`
+- Updated `public/orbit/day-17.webp`
+- Updated `public/orbit/day-18.webp`
+- Updated `public/orbit/day-19.webp`
+- Updated `public/orbit/day-2.webp`
+- Updated `public/orbit/day-20.webp`
+- Updated `public/orbit/day-21.webp`
+- Updated `public/orbit/day-22.webp`
+- Updated `public/orbit/day-23.webp`
+- Updated `public/orbit/day-3.webp`
+- Updated `public/orbit/day-4.webp`
+- Updated `public/orbit/day-5.webp`
+- Updated `public/orbit/day-6.webp`
+- Updated `public/orbit/day-7.webp`
+- Updated `public/orbit/day-8.webp`
+- Updated `public/orbit/day-9.webp`
+- Updated `public/orbit/night-0.webp`
+- Updated `public/orbit/night-1.webp`
+- Updated `public/orbit/night-10.webp`
+- Updated `public/orbit/night-11.webp`
+- Updated `public/orbit/night-12.webp`
+- Updated `public/orbit/night-13.webp`
+- Updated `public/orbit/night-14.webp`
+- Updated `public/orbit/night-15.webp`
+- Updated `public/orbit/night-16.webp`
+- Updated `public/orbit/night-17.webp`
+- Updated `public/orbit/night-18.webp`
+- Updated `public/orbit/night-19.webp`
+- Updated `public/orbit/night-2.webp`
+- Updated `public/orbit/night-20.webp`
+- Updated `public/orbit/night-21.webp`
+- Updated `public/orbit/night-22.webp`
+- Updated `public/orbit/night-23.webp`
+- Updated `public/orbit/night-3.webp`
+- Updated `public/orbit/night-4.webp`
+- Updated `public/orbit/night-5.webp`
+- Updated `public/orbit/night-6.webp`
+- Updated `public/orbit/night-7.webp`
+- Updated `public/orbit/night-8.webp`
+- Updated `public/orbit/night-9.webp`
+
+### QA evidence
+
+- Updated `qa/QA.md`
+- Added `qa/step7/Floating-hover.jpg`
+- Added `qa/step7/Individual-A4.jpg`
+- Added `qa/step7/README.md`
+- Added `qa/step7/basement-2-45.jpg`
+- Added `qa/step7/basement-2-hover.jpg`
+- Added `qa/step7/basement-2-orbit.jpg`
+- Added `qa/step7/basement-45.jpg`
+- Added `qa/step7/basement-hover.jpg`
+- Added `qa/step7/basement-orbit.jpg`
+- Added `qa/step7/browser.json`
+- Added `qa/step7/crown-comparison.jpg`
+- Added `qa/step7/east-after.webp`
+- Added `qa/step7/east-before.webp`
+- Added `qa/step7/east-comparison.jpg`
+- Added `qa/step7/flat-A1-45.jpg`
+- Added `qa/step7/flat-A1-orbit.jpg`
+- Added `qa/step7/flat-A2-45.jpg`
+- Added `qa/step7/flat-A2-orbit.jpg`
+- Added `qa/step7/flat-A3-45.jpg`
+- Added `qa/step7/flat-A3-orbit.jpg`
+- Added `qa/step7/flat-A4-45.jpg`
+- Added `qa/step7/flat-A4-orbit.jpg`
+- Added `qa/step7/floor-1-45.jpg`
+- Added `qa/step7/floor-1-orbit.jpg`
+- Added `qa/step7/floor-11-45.jpg`
+- Added `qa/step7/floor-11-orbit.jpg`
+- Added `qa/step7/floor-7-45.jpg`
+- Added `qa/step7/floor-7-orbit.jpg`
+- Added `qa/step7/ground-45.jpg`
+- Added `qa/step7/ground-orbit.jpg`
+- Added `qa/step7/ground/cached-exterior.jpg`
+- Added `qa/step7/ground/cached-ground.jpg`
+- Added `qa/step7/ground/cached-hover.jpg`
+- Added `qa/step7/ground/cached-overhead.jpg`
+- Added `qa/step7/ground/cached-phone-list.jpg`
+- Added `qa/step7/ground/cached-phone.jpg`
+- Added `qa/step7/ground/cached-reception.jpg`
+- Added `qa/step7/hover-A3.jpg`
+- Added `qa/step7/hover-reception.jpg`
+- Added `qa/step7/index.html`
+- Added `qa/step7/load-floor11.png`
+- Added `qa/step7/load-overview.png`
+- Added `qa/step7/load-plan.png`
+- Added `qa/step7/metrics.json`
+- Added `qa/step7/north-after.webp`
+- Added `qa/step7/north-before.webp`
+- Added `qa/step7/north-comparison.jpg`
+- Added `qa/step7/parking.json`
+- Added `qa/step7/software/Flats-320.jpg`
+- Added `qa/step7/software/Flats-390.jpg`
+- Added `qa/step7/software/Flats-460.jpg`
+- Added `qa/step7/software/Flats-768.jpg`
+- Added `qa/step7/software/Flats-900.jpg`
+- Added `qa/step7/software/Floating-320.jpg`
+- Added `qa/step7/software/Floating-390.jpg`
+- Added `qa/step7/software/Floating-460.jpg`
+- Added `qa/step7/software/Floating-768.jpg`
+- Added `qa/step7/software/Floating-900.jpg`
+- Added `qa/step7/software/Floating-floor.jpg`
+- Added `qa/step7/software/Furnished-floor.jpg`
+- Added `qa/step7/software/Furnished-ground.jpg`
+- Added `qa/step7/software/Ground-320.jpg`
+- Added `qa/step7/software/Ground-390.jpg`
+- Added `qa/step7/software/Ground-460.jpg`
+- Added `qa/step7/software/Ground-768.jpg`
+- Added `qa/step7/software/Ground-900.jpg`
+- Added `qa/step7/software/Ground-gallery.jpg`
+- Added `qa/step7/verification.txt`
+
+---
+
 # Serilingampally · Step 6 · Interactive Ground
 
 - Ground now uses the furnished cutaway on first selection in both the live WebGL viewer and the cached fallback. The actual tower keeps its vertical movement and opacity settings. Hovering a room raises its plan image. Selecting it opens the existing room gallery. The full plan, original drawing and back navigation remain available.
